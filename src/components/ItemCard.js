@@ -102,7 +102,7 @@ const ItemCard = ({ item, onPress }) => {
           color: colors.primary,
           letterSpacing: typography.letterSpacing.normal,
         }}>
-          ${item.price.toFixed(2)}
+          Rs. {item.price.toFixed(2)}
         </Text>
       </View>
     </TouchableOpacity>

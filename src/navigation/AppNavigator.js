@@ -7,6 +7,7 @@ import HistoryScreen from '../screens/HistoryScreen';
 import BillDetailScreen from '../screens/BillDetailScreen';
 import ManageItemsScreen from '../screens/ManageItemsScreen';
 import ItemsScreen from '../screens/ItemsScreen';
+import StocksScreen from '../screens/StocksScreen';
 import { colors, typography, spacing, shadows } from '../constants/theme';
 
 const Tab = createBottomTabNavigator();
@@ -53,6 +54,11 @@ const ManageStackNavigator = () => {
       <ManageStack.Screen
         name="Items"
         component={ItemsScreen}
+        options={{ headerShown: false }}
+      />
+      <ManageStack.Screen
+        name="Stocks"
+        component={StocksScreen}
         options={{ headerShown: false }}
       />
     </ManageStack.Navigator>

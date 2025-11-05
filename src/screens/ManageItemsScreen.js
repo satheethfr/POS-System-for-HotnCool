@@ -373,6 +373,29 @@ const ManageItemsScreen = ({ route }) => {
             </Text>
           </TouchableOpacity>
 
+          {/* Stocks Button */}
+          <TouchableOpacity
+            onPress={() => navigation.navigate('Stocks')}
+            style={{
+              backgroundColor: colors.accent,
+              borderRadius: borderRadius.lg,
+              paddingVertical: spacing.lg,
+              paddingHorizontal: spacing.md,
+              marginBottom: spacing.md,
+              ...shadows.md,
+            }}
+            activeOpacity={0.85}
+          >
+            <Text style={{
+              color: colors.textLight,
+              textAlign: 'center',
+              fontWeight: typography.bold,
+              fontSize: typography.lg,
+            }}>
+              📦 Stocks
+            </Text>
+          </TouchableOpacity>
+
           {/* Export/Import Buttons */}
           <View style={{ flexDirection: 'row' }}>
             <TouchableOpacity

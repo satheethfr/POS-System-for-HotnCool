@@ -118,7 +118,7 @@ const ItemsScreen = ({ navigation }) => {
           color: colors.textSecondary,
           marginBottom: spacing.xs,
         }}>
-          ${item.price.toFixed(2)} • {item.category}
+          Rs. {item.price.toFixed(2)} • {item.category}
         </Text>
         {item.isBestSelling && (
           <View style={{

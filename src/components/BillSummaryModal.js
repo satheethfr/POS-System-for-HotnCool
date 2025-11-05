@@ -67,7 +67,7 @@ const BillSummaryModal = ({ visible, onClose, onConfirmSale }) => {
           fontSize: typography.sm,
           fontWeight: typography.medium,
         }}>
-          ${item.price.toFixed(2)} × {item.quantity}
+          Rs. {item.price.toFixed(2)} × {item.quantity}
         </Text>
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -79,7 +79,7 @@ const BillSummaryModal = ({ visible, onClose, onConfirmSale }) => {
           minWidth: 60,
           textAlign: 'right',
         }}>
-          ${(item.price * item.quantity).toFixed(2)}
+          Rs. {(item.price * item.quantity).toFixed(2)}
         </Text>
         <TouchableOpacity
           onPress={() => handleQuantityPress(item)}
@@ -209,7 +209,7 @@ const BillSummaryModal = ({ visible, onClose, onConfirmSale }) => {
                     fontWeight: typography.extrabold,
                     color: colors.primary,
                   }}>
-                    ${total.toFixed(2)}
+                    Rs. {total.toFixed(2)}
                   </Text>
                 </View>
 

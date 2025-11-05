@@ -194,7 +194,7 @@ const POSScreen = () => {
             color: colors.primary,
             letterSpacing: typography.letterSpacing.normal,
           }}>
-            ${item.price.toFixed(2)}
+            Rs. {item.price.toFixed(2)}
           </Text>
         </View>
       </TouchableOpacity>
@@ -354,7 +354,7 @@ const POSScreen = () => {
               fontWeight: typography.bold,
               fontSize: typography.lg,
             }}>
-              Review Bill • ${total.toFixed(2)}
+              Review Bill • Rs. {total.toFixed(2)}
             </Text>
           </TouchableOpacity>
         </View>

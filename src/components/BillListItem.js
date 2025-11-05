@@ -49,20 +49,13 @@ const BillListItem = ({ bill, onPress }) => {
             {icons.history} {bill.items.length} item{bill.items.length !== 1 ? 's' : ''}
           </Text>
         </View>
-        <View style={{
-          backgroundColor: colors.primaryLight + '20',
-          paddingHorizontal: spacing.md,
-          paddingVertical: spacing.sm,
-          borderRadius: borderRadius.md,
+        <Text style={{
+          fontSize: typography.xl,
+          fontWeight: typography.extrabold,
+          color: colors.primary,
         }}>
-          <Text style={{
-            fontSize: typography.xl,
-            fontWeight: typography.extrabold,
-            color: colors.primary,
-          }}>
-            ${bill.totalAmount.toFixed(2)}
-          </Text>
-        </View>
+          Rs. {bill.totalAmount.toFixed(2)}
+        </Text>
       </View>
     </TouchableOpacity>
   );

@@ -2,6 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const ITEMS_KEY = '@beverage_pos:items';
 const HISTORY_KEY = '@beverage_pos:history';
+const STOCKS_KEY = '@beverage_pos:stocks';
+const STOCK_PAYMENTS_KEY = '@beverage_pos:stock_payments';
 
 // Items storage
 export const getItems = async () => {
@@ -61,7 +63,7 @@ export const addBillToHistory = async (bill) => {
 // Clear all data
 export const clearAllData = async () => {
   try {
-    await AsyncStorage.multiRemove([ITEMS_KEY, HISTORY_KEY]);
+    await AsyncStorage.multiRemove([ITEMS_KEY, HISTORY_KEY, STOCKS_KEY, STOCK_PAYMENTS_KEY]);
     return true;
   } catch (e) {
     console.error('Error clearing data:', e);
@@ -74,9 +76,13 @@ export const exportAllData = async () => {
   try {
     const items = await getItems();
     const history = await getHistory();
+    const stocks = await getStocks();
+    const stockPayments = await getStockPayments();
     return {
       items,
       history,
+      stocks,
+      stockPayments,
       exportedAt: new Date().toISOString(),
     };
   } catch (e) {
@@ -94,9 +100,70 @@ export const importAllData = async (data) => {
     if (data.history && Array.isArray(data.history)) {
       await saveHistory(data.history);
     }
+    if (data.stocks && Array.isArray(data.stocks)) {
+      await saveStocks(data.stocks);
+    }
+    if (data.stockPayments && Array.isArray(data.stockPayments)) {
+      await saveStockPayments(data.stockPayments);
+    }
     return true;
   } catch (e) {
     console.error('Error importing data:', e);
+    return false;
+  }
+};
+
+// Stock items storage
+export const getStocks = async () => {
+  try {
+    const jsonValue = await AsyncStorage.getItem(STOCKS_KEY);
+    return jsonValue != null ? JSON.parse(jsonValue) : [];
+  } catch (e) {
+    console.error('Error reading stocks:', e);
+    return [];
+  }
+};
+
+export const saveStocks = async (stocks) => {
+  try {
+    const jsonValue = JSON.stringify(stocks);
+    await AsyncStorage.setItem(STOCKS_KEY, jsonValue);
+    return true;
+  } catch (e) {
+    console.error('Error saving stocks:', e);
+    return false;
+  }
+};
+
+// Stock payments storage
+export const getStockPayments = async () => {
+  try {
+    const jsonValue = await AsyncStorage.getItem(STOCK_PAYMENTS_KEY);
+    return jsonValue != null ? JSON.parse(jsonValue) : [];
+  } catch (e) {
+    console.error('Error reading stock payments:', e);
+    return [];
+  }
+};
+
+export const saveStockPayments = async (payments) => {
+  try {
+    const jsonValue = JSON.stringify(payments);
+    await AsyncStorage.setItem(STOCK_PAYMENTS_KEY, jsonValue);
+    return true;
+  } catch (e) {
+    console.error('Error saving stock payments:', e);
+    return false;
+  }
+};
+
+export const addStockPayment = async (payment) => {
+  try {
+    const payments = await getStockPayments();
+    const updatedPayments = [payment, ...payments];
+    return await saveStockPayments(updatedPayments);
+  } catch (e) {
+    console.error('Error adding stock payment:', e);
     return false;
   }
 };

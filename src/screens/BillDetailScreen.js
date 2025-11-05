@@ -80,7 +80,7 @@ const BillDetailScreen = ({ route }) => {
                   fontSize: typography.sm,
                   fontWeight: typography.medium,
                 }}>
-                  ${item.price.toFixed(2)} × {item.quantity}
+                  Rs. {item.price.toFixed(2)} × {item.quantity}
                 </Text>
               </View>
               <Text style={{
@@ -88,7 +88,7 @@ const BillDetailScreen = ({ route }) => {
                 fontWeight: typography.extrabold,
                 color: colors.primary,
               }}>
-                ${(item.price * item.quantity).toFixed(2)}
+                Rs. {(item.price * item.quantity).toFixed(2)}
               </Text>
             </View>
           </View>
@@ -120,7 +120,7 @@ const BillDetailScreen = ({ route }) => {
               fontWeight: typography.extrabold,
               color: colors.textLight,
             }}>
-              ${bill.totalAmount.toFixed(2)}
+              Rs. {bill.totalAmount.toFixed(2)}
             </Text>
           </View>
         </View>

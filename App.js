@@ -3,6 +3,7 @@ import React from 'react';
 import { StatusBar, useColorScheme, View, Text } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NavigationContainer } from '@react-navigation/native';
+import Toast from 'react-native-toast-message';
 import { BillProvider } from './src/context/BillContext';
 import AppNavigator from './src/navigation/AppNavigator';
 import { colors, typography, spacing } from './src/constants/theme';
@@ -20,6 +21,7 @@ function App() {
           <AppNavigator />
         </NavigationContainer>
       </BillProvider>
+      <Toast />
     </SafeAreaProvider>
   );
 }
