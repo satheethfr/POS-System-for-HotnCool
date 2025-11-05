@@ -8,6 +8,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import { colors, typography, spacing, borderRadius, shadows, icons } from '../constants/theme';
 
 const NumericKeypadModal = ({ visible, onClose, onConfirm, title = 'Enter Quantity', initialValue = '' }) => {
   const [quantity, setQuantity] = useState(initialValue.toString());
@@ -42,6 +43,33 @@ const NumericKeypadModal = ({ visible, onClose, onConfirm, title = 'Enter Quanti
     onClose();
   };
 
+  const NumberButton = ({ number, onPress, style = {} }) => (
+    <TouchableOpacity
+      onPress={onPress}
+      style={{
+        backgroundColor: colors.bgTertiary,
+        borderRadius: borderRadius.lg,
+        paddingVertical: spacing.lg,
+        paddingHorizontal: spacing.md,
+        flex: 1,
+        marginRight: spacing.sm,
+        alignItems: 'center',
+        justifyContent: 'center',
+        ...shadows.sm,
+        ...style,
+      }}
+      activeOpacity={0.7}
+    >
+      <Text style={{
+        fontSize: typography['2xl'],
+        fontWeight: typography.extrabold,
+        color: colors.textPrimary,
+      }}>
+        {number}
+      </Text>
+    </TouchableOpacity>
+  );
+
   return (
     <Modal
       visible={visible}
@@ -53,98 +81,125 @@ const NumericKeypadModal = ({ visible, onClose, onConfirm, title = 'Enter Quanti
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={{ flex: 1, justifyContent: 'flex-end' }}
       >
-        <View style={{ backgroundColor: 'rgba(0, 0, 0, 0.5)', flex: 1, justifyContent: 'flex-end' }}>
-          <View style={{ backgroundColor: '#fff', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24 }}>
-            <Text style={{ fontSize: 20, fontWeight: 'bold', marginBottom: 16, textAlign: 'center' }}>{title}</Text>
+        <View style={{
+          backgroundColor: 'rgba(0, 0, 0, 0.6)',
+          flex: 1,
+          justifyContent: 'flex-end',
+        }}>
+          <View style={{
+            backgroundColor: colors.bgPrimary,
+            borderTopLeftRadius: borderRadius.xl * 2,
+            borderTopRightRadius: borderRadius.xl * 2,
+            padding: spacing.lg,
+            ...shadows.xl,
+          }}>
+            <Text style={{
+              fontSize: typography.xl,
+              fontWeight: typography.extrabold,
+              marginBottom: spacing.lg,
+              textAlign: 'center',
+              color: colors.textPrimary,
+            }}>
+              {title}
+            </Text>
             
-            <View style={{ backgroundColor: '#f3f4f6', borderRadius: 8, padding: 16, marginBottom: 16 }}>
+            <View style={{
+              backgroundColor: colors.bgSecondary,
+              borderRadius: borderRadius.lg,
+              padding: spacing.lg,
+              marginBottom: spacing.lg,
+              borderWidth: 2,
+              borderColor: colors.primaryLight,
+            }}>
               <TextInput
                 value={quantity}
                 editable={false}
-                style={{ fontSize: 30, fontWeight: 'bold', textAlign: 'center' }}
+                style={{
+                  fontSize: typography['3xl'],
+                  fontWeight: typography.extrabold,
+                  textAlign: 'center',
+                  color: colors.primary,
+                }}
                 placeholder="0"
+                placeholderTextColor={colors.textTertiary}
               />
             </View>
 
-            <View style={{ marginBottom: 16 }}>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 }}>
-                <TouchableOpacity
-                  onPress={() => handleNumberPress('7')}
-                  style={{ backgroundColor: '#e5e7eb', borderRadius: 8, padding: 16, flex: 1, marginRight: 8, alignItems: 'center' }}
-                >
-                  <Text style={{ fontSize: 24, fontWeight: 'bold' }}>7</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() => handleNumberPress('8')}
-                  style={{ backgroundColor: '#e5e7eb', borderRadius: 8, padding: 16, flex: 1, marginRight: 8, alignItems: 'center' }}
-                >
-                  <Text style={{ fontSize: 24, fontWeight: 'bold' }}>8</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() => handleNumberPress('9')}
-                  style={{ backgroundColor: '#e5e7eb', borderRadius: 8, padding: 16, flex: 1, alignItems: 'center' }}
-                >
-                  <Text style={{ fontSize: 24, fontWeight: 'bold' }}>9</Text>
-                </TouchableOpacity>
+            <View style={{ marginBottom: spacing.lg }}>
+              <View style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                marginBottom: spacing.sm,
+              }}>
+                <NumberButton number="7" onPress={() => handleNumberPress('7')} />
+                <NumberButton number="8" onPress={() => handleNumberPress('8')} />
+                <NumberButton number="9" onPress={() => handleNumberPress('9')} style={{ marginRight: 0 }} />
               </View>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 }}>
-                <TouchableOpacity
-                  onPress={() => handleNumberPress('4')}
-                  style={{ backgroundColor: '#e5e7eb', borderRadius: 8, padding: 16, flex: 1, marginRight: 8, alignItems: 'center' }}
-                >
-                  <Text style={{ fontSize: 24, fontWeight: 'bold' }}>4</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() => handleNumberPress('5')}
-                  style={{ backgroundColor: '#e5e7eb', borderRadius: 8, padding: 16, flex: 1, marginRight: 8, alignItems: 'center' }}
-                >
-                  <Text style={{ fontSize: 24, fontWeight: 'bold' }}>5</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() => handleNumberPress('6')}
-                  style={{ backgroundColor: '#e5e7eb', borderRadius: 8, padding: 16, flex: 1, alignItems: 'center' }}
-                >
-                  <Text style={{ fontSize: 24, fontWeight: 'bold' }}>6</Text>
-                </TouchableOpacity>
+              <View style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                marginBottom: spacing.sm,
+              }}>
+                <NumberButton number="4" onPress={() => handleNumberPress('4')} />
+                <NumberButton number="5" onPress={() => handleNumberPress('5')} />
+                <NumberButton number="6" onPress={() => handleNumberPress('6')} style={{ marginRight: 0 }} />
               </View>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 }}>
-                <TouchableOpacity
-                  onPress={() => handleNumberPress('1')}
-                  style={{ backgroundColor: '#e5e7eb', borderRadius: 8, padding: 16, flex: 1, marginRight: 8, alignItems: 'center' }}
-                >
-                  <Text style={{ fontSize: 24, fontWeight: 'bold' }}>1</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() => handleNumberPress('2')}
-                  style={{ backgroundColor: '#e5e7eb', borderRadius: 8, padding: 16, flex: 1, marginRight: 8, alignItems: 'center' }}
-                >
-                  <Text style={{ fontSize: 24, fontWeight: 'bold' }}>2</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() => handleNumberPress('3')}
-                  style={{ backgroundColor: '#e5e7eb', borderRadius: 8, padding: 16, flex: 1, alignItems: 'center' }}
-                >
-                  <Text style={{ fontSize: 24, fontWeight: 'bold' }}>3</Text>
-                </TouchableOpacity>
+              <View style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                marginBottom: spacing.sm,
+              }}>
+                <NumberButton number="1" onPress={() => handleNumberPress('1')} />
+                <NumberButton number="2" onPress={() => handleNumberPress('2')} />
+                <NumberButton number="3" onPress={() => handleNumberPress('3')} style={{ marginRight: 0 }} />
               </View>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                 <TouchableOpacity
                   onPress={handleClear}
-                  style={{ backgroundColor: '#fecaca', borderRadius: 8, padding: 16, flex: 1, marginRight: 8, alignItems: 'center' }}
+                  style={{
+                    backgroundColor: colors.secondary,
+                    borderRadius: borderRadius.lg,
+                    paddingVertical: spacing.lg,
+                    paddingHorizontal: spacing.md,
+                    flex: 1,
+                    marginRight: spacing.sm,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    ...shadows.sm,
+                  }}
+                  activeOpacity={0.7}
                 >
-                  <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#991b1b' }}>Clear</Text>
+                  <Text style={{
+                    fontSize: typography.base,
+                    fontWeight: typography.bold,
+                    color: colors.textLight,
+                  }}>
+                    Clear
+                  </Text>
                 </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() => handleNumberPress('0')}
-                  style={{ backgroundColor: '#e5e7eb', borderRadius: 8, padding: 16, flex: 1, marginRight: 8, alignItems: 'center' }}
-                >
-                  <Text style={{ fontSize: 24, fontWeight: 'bold' }}>0</Text>
-                </TouchableOpacity>
+                <NumberButton number="0" onPress={() => handleNumberPress('0')} />
                 <TouchableOpacity
                   onPress={handleBackspace}
-                  style={{ backgroundColor: '#e5e7eb', borderRadius: 8, padding: 16, flex: 1, alignItems: 'center' }}
+                  style={{
+                    backgroundColor: colors.bgTertiary,
+                    borderRadius: borderRadius.lg,
+                    paddingVertical: spacing.lg,
+                    paddingHorizontal: spacing.md,
+                    flex: 1,
+                    marginLeft: spacing.sm,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    ...shadows.sm,
+                  }}
+                  activeOpacity={0.7}
                 >
-                  <Text style={{ fontSize: 20, fontWeight: 'bold' }}>⌫</Text>
+                  <Text style={{
+                    fontSize: typography.xl,
+                    fontWeight: typography.extrabold,
+                    color: colors.textPrimary,
+                  }}>
+                    ⌫
+                  </Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -152,15 +207,48 @@ const NumericKeypadModal = ({ visible, onClose, onConfirm, title = 'Enter Quanti
             <View style={{ flexDirection: 'row' }}>
               <TouchableOpacity
                 onPress={handleCancel}
-                style={{ backgroundColor: '#d1d5db', borderRadius: 8, padding: 16, flex: 1, marginRight: 12 }}
+                style={{
+                  backgroundColor: colors.bgTertiary,
+                  borderRadius: borderRadius.lg,
+                  paddingVertical: spacing.lg,
+                  paddingHorizontal: spacing.md,
+                  flex: 1,
+                  marginRight: spacing.md,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+                activeOpacity={0.85}
               >
-                <Text style={{ textAlign: 'center', fontWeight: 'bold', fontSize: 18 }}>Cancel</Text>
+                <Text style={{
+                  textAlign: 'center',
+                  fontWeight: typography.bold,
+                  fontSize: typography.lg,
+                  color: colors.textPrimary,
+                }}>
+                  {icons.cancel} Cancel
+                </Text>
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={handleConfirm}
-                style={{ backgroundColor: '#3b82f6', borderRadius: 8, padding: 16, flex: 1 }}
+                style={{
+                  backgroundColor: colors.primary,
+                  borderRadius: borderRadius.lg,
+                  paddingVertical: spacing.lg,
+                  paddingHorizontal: spacing.md,
+                  flex: 1,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+                activeOpacity={0.85}
               >
-                <Text style={{ textAlign: 'center', fontWeight: 'bold', fontSize: 18, color: '#fff' }}>Done</Text>
+                <Text style={{
+                  textAlign: 'center',
+                  fontWeight: typography.bold,
+                  fontSize: typography.lg,
+                  color: colors.textLight,
+                }}>
+                  {icons.check} Done
+                </Text>
               </TouchableOpacity>
             </View>
           </View>

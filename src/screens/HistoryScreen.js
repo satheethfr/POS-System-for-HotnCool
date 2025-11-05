@@ -3,6 +3,9 @@ import { View, Text, FlatList } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { getHistory } from '../utils/storage';
 import BillListItem from '../components/BillListItem';
+import GradientHeader from '../components/GradientHeader';
+import GradientBackground from '../components/GradientBackground';
+import { colors, typography, spacing, shadows } from '../constants/theme';
 
 const HistoryScreen = ({ navigation }) => {
   const [history, setHistory] = useState([]);
@@ -29,26 +32,48 @@ const HistoryScreen = ({ navigation }) => {
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: '#f9fafb' }}>
-      <View style={{ backgroundColor: '#3b82f6', padding: 16, paddingTop: 48 }}>
-        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#fff', textAlign: 'center' }}>
+    <GradientBackground style={{ backgroundColor: colors.bgSecondary }}>
+      {/* Modern Header - Red to Blue Gradient */}
+      <GradientHeader style={{
+        paddingTop: spacing['3xl'],
+        paddingBottom: spacing.xl,
+        paddingHorizontal: spacing.lg,
+        ...shadows.xl,
+      }}>
+        <Text style={{
+          fontSize: typography['2xl'],
+          fontWeight: typography.extrabold,
+          color: colors.textLight,
+          textAlign: 'center',
+          letterSpacing: 0.5,
+        }}>
           Sales History
         </Text>
-      </View>
+      </GradientHeader>
 
       {history.length === 0 ? (
-        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ fontSize: 20, color: '#6b7280' }}>No sales history yet</Text>
+        <View style={{
+          flex: 1,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}>
+          <Text style={{
+            fontSize: typography.xl,
+            color: colors.textTertiary,
+            fontWeight: typography.medium,
+          }}>
+            No sales history yet
+          </Text>
         </View>
       ) : (
         <FlatList
           data={history}
           renderItem={renderItem}
           keyExtractor={(item) => item.id}
-          contentContainerStyle={{ paddingVertical: 8 }}
+          contentContainerStyle={{ paddingVertical: spacing.sm, paddingHorizontal: spacing.sm, paddingBottom: spacing.xl + 60 }}
         />
       )}
-    </View>
+    </GradientBackground>
   );
 };
 

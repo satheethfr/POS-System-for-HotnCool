@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, Image, Alert } from 'react-native';
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
+import { colors, typography, spacing, borderRadius, shadows, icons } from '../constants/theme';
 
 const ImagePickerComponent = ({ imageUri, onImageSelected, onRemove }) => {
   const handleImagePicker = () => {
@@ -63,23 +64,61 @@ const ImagePickerComponent = ({ imageUri, onImageSelected, onRemove }) => {
         <View style={{ position: 'relative' }}>
           <Image
             source={{ uri: imageUri }}
-            style={{ width: '100%', height: 192, borderRadius: 8 }}
+            style={{
+              width: '100%',
+              height: 192,
+              borderRadius: borderRadius.lg,
+            }}
             resizeMode="cover"
           />
           {onRemove && (
             <TouchableOpacity
               onPress={onRemove}
-              style={{ position: 'absolute', top: 8, right: 8, backgroundColor: '#ef4444', borderRadius: 16, width: 32, height: 32, alignItems: 'center', justifyContent: 'center' }}
+              style={{
+                position: 'absolute',
+                top: spacing.sm,
+                right: spacing.sm,
+                backgroundColor: colors.secondary,
+                borderRadius: borderRadius.full,
+                width: 36,
+                height: 36,
+                alignItems: 'center',
+                justifyContent: 'center',
+                ...shadows.md,
+              }}
+              activeOpacity={0.8}
             >
-              <Text style={{ color: '#fff', fontWeight: 'bold', fontSize: 20 }}>×</Text>
+              <Text style={{
+                color: colors.textLight,
+                fontWeight: typography.bold,
+                fontSize: typography.xl,
+              }}>
+                {icons.close}
+              </Text>
             </TouchableOpacity>
           )}
         </View>
       );
     } else {
       return (
-        <View style={{ backgroundColor: '#e5e7eb', width: '100%', height: 192, borderRadius: 8, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderStyle: 'dashed', borderColor: '#9ca3af' }}>
-          <Text style={{ color: '#6b7280', textAlign: 'center', paddingHorizontal: 16 }}>
+        <View style={{
+          backgroundColor: colors.bgTertiary,
+          width: '100%',
+          height: 192,
+          borderRadius: borderRadius.lg,
+          alignItems: 'center',
+          justifyContent: 'center',
+          borderWidth: 2,
+          borderStyle: 'dashed',
+          borderColor: colors.border,
+        }}>
+          <Text style={{
+            color: colors.textTertiary,
+            textAlign: 'center',
+            paddingHorizontal: spacing.lg,
+            fontSize: typography.base,
+            fontWeight: typography.medium,
+          }}>
             No image selected{'\n'}Tap to add image
           </Text>
         </View>
@@ -88,9 +127,16 @@ const ImagePickerComponent = ({ imageUri, onImageSelected, onRemove }) => {
   };
 
   return (
-    <View style={{ marginBottom: 16 }}>
-      <Text style={{ fontSize: 16, fontWeight: '600', marginBottom: 8 }}>Image</Text>
-      <TouchableOpacity onPress={handleImagePicker} activeOpacity={0.7}>
+    <View style={{ marginBottom: spacing.lg }}>
+      <Text style={{
+        fontSize: typography.base,
+        fontWeight: typography.semibold,
+        marginBottom: spacing.sm,
+        color: colors.textPrimary,
+      }}>
+        Image
+      </Text>
+      <TouchableOpacity onPress={handleImagePicker} activeOpacity={0.85}>
         {renderImage()}
       </TouchableOpacity>
     </View>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, Image } from 'react-native';
+import { colors, typography, spacing, borderRadius, shadows, icons } from '../constants/theme';
 
 const ItemCard = ({ item, onPress }) => {
   const renderImage = () => {
@@ -7,17 +8,37 @@ const ItemCard = ({ item, onPress }) => {
       return (
         <Image
           source={{ uri: item.imageUri }}
-          style={{ width: '100%', height: 128, borderTopLeftRadius: 8, borderTopRightRadius: 8 }}
+          style={{
+            width: '100%',
+            height: 128,
+            borderTopLeftRadius: borderRadius.lg,
+            borderTopRightRadius: borderRadius.lg,
+          }}
           resizeMode="cover"
         />
       );
     } else {
-      // Placeholder with initial
       const initial = item.name.charAt(0).toUpperCase();
-      const bgColor = item.category === 'Hot' ? '#fee2e2' : '#dbeafe';
+      const bgColor = item.category === 'Hot' ? colors.hotBg : colors.coolBg;
+      const accentColor = item.category === 'Hot' ? colors.hotAccent : colors.coolAccent;
+      
       return (
-        <View style={{ backgroundColor: bgColor, width: '100%', height: 128, borderTopLeftRadius: 8, borderTopRightRadius: 8, alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#4b5563' }}>{initial}</Text>
+        <View style={{
+          backgroundColor: bgColor,
+          width: '100%',
+          height: 128,
+          borderTopLeftRadius: borderRadius.lg,
+          borderTopRightRadius: borderRadius.lg,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}>
+          <Text style={{
+            fontSize: typography['4xl'],
+            fontWeight: typography.extrabold,
+            color: accentColor,
+          }}>
+            {item.category === 'Hot' ? icons.hot : icons.cool} {initial}
+          </Text>
         </View>
       );
     }
@@ -26,22 +47,63 @@ const ItemCard = ({ item, onPress }) => {
   return (
     <TouchableOpacity
       onPress={onPress}
-      style={{ backgroundColor: '#fff', borderRadius: 8, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 3.84, elevation: 3, marginBottom: 16, overflow: 'hidden', flex: 1, marginHorizontal: 4 }}
-      activeOpacity={0.7}
+      style={{
+        backgroundColor: colors.bgSecondary,
+        borderRadius: borderRadius.xl,
+        ...shadows.lg,
+        marginBottom: spacing.lg,
+        overflow: 'hidden',
+        flex: 1,
+        marginHorizontal: spacing.sm,
+        borderWidth: 1,
+        borderColor: colors.borderLight,
+      }}
+      activeOpacity={0.8}
     >
-      {renderImage()}
-      <View style={{ padding: 12 }}>
-        <Text style={{ fontSize: 16, fontWeight: 'bold', marginBottom: 4 }} numberOfLines={1}>
-          {item.name}
-        </Text>
-        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#2563eb' }}>
-          ${item.price.toFixed(2)}
-        </Text>
+      <View style={{ position: 'relative' }}>
+        {renderImage()}
         {item.isBestSelling && (
-          <View style={{ position: 'absolute', top: 8, right: 8, backgroundColor: '#facc15', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 4 }}>
-            <Text style={{ fontSize: 12, fontWeight: 'bold', color: '#78350f' }}>★ Best</Text>
+          <View style={{
+            position: 'absolute',
+            top: spacing.md,
+            right: spacing.md,
+            backgroundColor: colors.bestSelling,
+            paddingHorizontal: spacing.md,
+            paddingVertical: spacing.sm,
+            borderRadius: borderRadius.full,
+            ...shadows.md,
+            borderWidth: 2,
+            borderColor: colors.bestSellingLight,
+          }}>
+            <Text style={{
+              fontSize: typography.sm,
+              fontWeight: typography.black,
+              color: colors.bestSellingText,
+              letterSpacing: typography.letterSpacing.wide,
+            }}>
+              ⭐ BEST
+            </Text>
           </View>
         )}
+      </View>
+      <View style={{ padding: spacing.lg }}>
+        <Text style={{
+          fontSize: typography.lg,
+          fontWeight: typography.extrabold,
+          marginBottom: spacing.sm,
+          color: colors.textPrimary,
+          letterSpacing: typography.letterSpacing.tight,
+        }} numberOfLines={1}>
+          {item.name}
+        </Text>
+        <Text style={{
+          fontSize: typography.xl,
+          fontWeight: typography.black,
+          color: colors.primary,
+          letterSpacing: typography.letterSpacing.normal,
+        }}>
+          ${item.price.toFixed(2)}
+        </Text>
       </View>
     </TouchableOpacity>
   );

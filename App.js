@@ -5,6 +5,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NavigationContainer } from '@react-navigation/native';
 import { BillProvider } from './src/context/BillContext';
 import AppNavigator from './src/navigation/AppNavigator';
+import { colors, typography, spacing } from './src/constants/theme';
 // NativeWind v4 processes global.css automatically via Metro config - no import needed
 
 function App() {
@@ -13,7 +14,7 @@ function App() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+      <StatusBar barStyle="light-content" backgroundColor="#1E40AF" />
       <BillProvider>
         <NavigationContainer>
           <AppNavigator />
@@ -41,11 +42,27 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 }}>
-          <Text style={{ fontSize: 18, fontWeight: 'bold', marginBottom: 10, color: '#dc2626' }}>
+        <View style={{
+          flex: 1,
+          justifyContent: 'center',
+          alignItems: 'center',
+          padding: spacing.xl,
+          backgroundColor: colors.bgSecondary,
+        }}>
+          <Text style={{
+            fontSize: typography.xl,
+            fontWeight: typography.extrabold,
+            marginBottom: spacing.md,
+            color: colors.secondary,
+          }}>
             Error: {this.state.error?.message || 'Unknown error'}
           </Text>
-          <Text style={{ fontSize: 14, color: '#6b7280', textAlign: 'center' }}>
+          <Text style={{
+            fontSize: typography.sm,
+            color: colors.textTertiary,
+            textAlign: 'center',
+            fontWeight: typography.medium,
+          }}>
             {this.state.error?.stack}
           </Text>
         </View>
