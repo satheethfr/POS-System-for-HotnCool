@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, TouchableOpacity, Text } from 'react-native';
 
-const FILTERS = ['All', 'Hot', 'Cool', 'Best Selling'];
+const FILTERS = ['All', 'Hot', 'Cool', 'Ice', 'Others', 'Best Selling'];
 
 const FilterBar = ({ activeFilter, onFilterChange }) => {
   return (

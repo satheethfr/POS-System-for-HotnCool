@@ -51,6 +51,12 @@ export const colors = {
   coolBg: '#DBEAFE', // Light blue
   coolAccent: '#3B82F6', // Bright blue
   coolGradient: ['#DBEAFE', '#BFDBFE', '#93C5FD'], // Blue gradient
+  iceBg: '#E0F2FE', // Light cyan
+  iceAccent: '#06B6D4', // Bright cyan
+  iceGradient: ['#E0F2FE', '#BAE6FD', '#7DD3FC'], // Cyan gradient
+  othersBg: '#F3E8FF', // Light purple
+  othersAccent: '#A855F7', // Bright purple
+  othersGradient: ['#F3E8FF', '#E9D5FF', '#D8B4FE'], // Purple gradient
   
   // Best Selling Badge - Vibrant Gold
   bestSelling: '#FCD34D', // Bright yellow
@@ -189,6 +195,8 @@ export const icons = {
   manage: '⚙️',
   hot: '🔥',
   cool: '🧊',
+  ice: '❄️',
+  others: '📦',
   best: '⭐',
   add: '➕',
   edit: '✏️',

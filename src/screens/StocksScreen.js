@@ -234,29 +234,32 @@ const StocksScreen = ({ navigation }) => {
       </GradientHeader>
 
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: spacing.xl + 60 }}>
-        <View style={{ padding: spacing.lg }}>
-          {/* Add Stock Button */}
-          <TouchableOpacity
-            onPress={handleAddStock}
-            style={{
-              backgroundColor: colors.success,
-              borderRadius: borderRadius.lg,
-              paddingVertical: spacing.lg,
-              paddingHorizontal: spacing.md,
-              marginBottom: spacing.md,
-              ...shadows.md,
-            }}
-            activeOpacity={0.85}
-          >
-            <Text style={{
-              color: colors.textLight,
-              textAlign: 'center',
-              fontWeight: typography.bold,
-              fontSize: typography.lg,
-            }}>
-              {icons.add} Add Stock Item
-            </Text>
-          </TouchableOpacity>
+             <View style={{ padding: spacing.lg }}>
+                 {/* Add Stock Button */}
+                 <TouchableOpacity
+                   onPress={handleAddStock}
+                   style={{
+                     backgroundColor: colors.success,
+                     borderRadius: borderRadius.xl,
+                     paddingVertical: spacing.md,
+                     paddingHorizontal: spacing.lg,
+                     marginBottom: spacing.md,
+                     alignItems: 'center',
+                     justifyContent: 'center',
+                     ...shadows.md,
+                   }}
+                   activeOpacity={0.8}
+                 >
+                   <Text style={{
+                     color: colors.textLight,
+                     textAlign: 'center',
+                     fontWeight: typography.bold,
+                     fontSize: typography.base,
+                     letterSpacing: 0.3,
+                   }}>
+                     {icons.add} Add Stock Item
+                   </Text>
+                 </TouchableOpacity>
 
           {stocks.length === 0 ? (
             <View style={{

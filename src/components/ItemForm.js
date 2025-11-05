@@ -180,6 +180,8 @@ const ItemForm = ({ visible, onClose, item, onSave }) => {
               >
                 <Picker.Item label={`${icons.hot} Hot`} value="Hot" />
                 <Picker.Item label={`${icons.cool} Cool`} value="Cool" />
+                <Picker.Item label={`${icons.ice} Ice`} value="Ice" />
+                <Picker.Item label={`${icons.others} Others`} value="Others" />
               </Picker>
             </View>
           </View>

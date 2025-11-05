@@ -8,8 +8,9 @@ import {
   ScrollView,
 } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import { getItems, saveItems, getHistory } from '../utils/storage';
+import { getItems, saveItems, getHistory, addBillToHistory, addStockPayment, getStocks } from '../utils/storage';
 import { exportAllData, importAllData } from '../utils/storage';
+import { v4 as uuidv4 } from '../utils/uuid';
 import Share from 'react-native-share';
 import DocumentPicker from 'react-native-document-picker';
 import ItemCard from '../components/ItemCard';
@@ -18,6 +19,143 @@ import GradientHeader from '../components/GradientHeader';
 import GradientBackground from '../components/GradientBackground';
 import { getDefaultItems } from '../utils/defaultData';
 import { colors, typography, spacing, borderRadius, shadows, icons } from '../constants/theme';
+
+// ============================================================================
+// TEST DATA GENERATORS - Comment out these functions to disable test data
+// ============================================================================
+
+const generateRandomSales = async () => {
+  try {
+    const items = await getItems();
+    if (items.length === 0) {
+      Alert.alert('Error', 'No items available. Please add items first.');
+      return;
+    }
+
+    const bills = [];
+    const now = Date.now();
+    
+    // Generate 40 random sales over the last 30 days
+    const numberOfSales = 40;
+    console.log('Generating', numberOfSales, 'random sales transactions');
+    for (let i = 0; i < numberOfSales; i++) {
+      const daysAgo = Math.floor(Math.random() * 30);
+      const billDate = now - (daysAgo * 24 * 60 * 60 * 1000);
+      
+      // Random number of items per bill (1-5)
+      const numItems = Math.floor(Math.random() * 5) + 1;
+      const billItems = [];
+      let totalAmount = 0;
+      
+      // Select random items
+      const selectedItems = [];
+      for (let j = 0; j < numItems; j++) {
+        const randomItem = items[Math.floor(Math.random() * items.length)];
+        if (!selectedItems.find(item => item.id === randomItem.id)) {
+          const quantity = Math.floor(Math.random() * 5) + 1;
+          const itemTotal = randomItem.price * quantity;
+          totalAmount += itemTotal;
+          billItems.push({
+            ...randomItem,
+            quantity,
+          });
+          selectedItems.push(randomItem);
+        }
+      }
+      
+      const bill = {
+        id: uuidv4(),
+        date: billDate,
+        items: billItems,
+        totalAmount: totalAmount,
+      };
+      
+      bills.push(bill);
+    }
+    
+    // Add all bills to history
+    console.log('ManageItemsScreen: Adding', bills.length, 'bills to history...');
+    for (const bill of bills) {
+      await addBillToHistory(bill);
+    }
+    
+    // Verify all bills were saved
+    const verifyHistory = await getHistory();
+    console.log('ManageItemsScreen: Verification - Total bills in history:', verifyHistory.length);
+    
+    Alert.alert('Success', `Generated ${bills.length} random sales transactions`);
+    // Data will be visible when you navigate to History tab
+  } catch (error) {
+    console.error('Error generating random sales:', error);
+    Alert.alert('Error', 'Failed to generate random sales');
+  }
+};
+
+const generateRandomStockPurchases = async () => {
+  try {
+    const stocks = await getStocks();
+    if (stocks.length === 0) {
+      Alert.alert('Error', 'No stock items available. Please add stock items first.');
+      return;
+    }
+
+    const payments = [];
+    const now = Date.now();
+    
+    // Generate 15 random stock purchases over the last 30 days
+    for (let i = 0; i < 15; i++) {
+      const daysAgo = Math.floor(Math.random() * 30);
+      const paymentDate = now - (daysAgo * 24 * 60 * 60 * 1000);
+      
+      // Random stock item
+      const randomStock = stocks[Math.floor(Math.random() * stocks.length)];
+      
+      // Random quantity based on unit type
+      let quantity;
+      if (randomStock.unitType === 'count') {
+        quantity = Math.floor(Math.random() * 50) + 10; // 10-60 pieces
+      } else if (randomStock.unitType === 'Kg') {
+        quantity = Math.random() * 10 + 1; // 1-11 kg
+      } else if (randomStock.unitType === 'g') {
+        quantity = Math.floor(Math.random() * 5000) + 500; // 500-5500g
+      } else if (randomStock.unitType === 'liter') {
+        quantity = Math.random() * 5 + 0.5; // 0.5-5.5 liters
+      } else {
+        quantity = Math.floor(Math.random() * 5000) + 500; // 500-5500ml
+      }
+      
+      // Random amount (roughly 50-500 LKR)
+      const amount = Math.random() * 450 + 50;
+      
+      const payment = {
+        id: uuidv4(),
+        stockId: randomStock.id,
+        stockName: randomStock.name,
+        stockUnitType: randomStock.unitType,
+        quantity: parseFloat(quantity.toFixed(2)),
+        amount: parseFloat(amount.toFixed(2)),
+        date: paymentDate,
+      };
+      
+      payments.push(payment);
+    }
+    
+    // Add all payments to history
+    for (const payment of payments) {
+      await addStockPayment(payment);
+    }
+    
+    Alert.alert('Success', `Generated ${payments.length} random stock purchases`);
+    // Force reload - the useFocusEffect in StockPaymentsHistoryScreen will reload the data
+  } catch (error) {
+    console.error('Error generating random stock purchases:', error);
+    Alert.alert('Error', 'Failed to generate random stock purchases');
+  }
+};
+
+// ============================================================================
+// END TEST DATA GENERATORS
+// ============================================================================
 
 const ManageItemsScreen = ({ route }) => {
   const navigation = useNavigation();
@@ -309,114 +447,136 @@ const ManageItemsScreen = ({ route }) => {
             onPress={handleAddItem}
             style={{
               backgroundColor: colors.success,
-              borderRadius: borderRadius.lg,
-              paddingVertical: spacing.lg,
-              paddingHorizontal: spacing.md,
+              borderRadius: borderRadius.xl,
+              paddingVertical: spacing.md,
+              paddingHorizontal: spacing.lg,
               marginBottom: spacing.md,
               ...shadows.md,
+              alignItems: 'center',
+              justifyContent: 'center',
             }}
-            activeOpacity={0.85}
+            activeOpacity={0.8}
           >
             <Text style={{
               color: colors.textLight,
               textAlign: 'center',
               fontWeight: typography.bold,
-              fontSize: typography.lg,
+              fontSize: typography.base,
+              letterSpacing: 0.3,
             }}>
               {icons.add} Add New Item
             </Text>
           </TouchableOpacity>
 
+          {/* Quick Actions - Compact Row */}
+          <View style={{
+            flexDirection: 'row',
+            marginBottom: spacing.md,
+          }}>
+            <TouchableOpacity
+              onPress={() => navigation.navigate('Items')}
+              style={{
+                flex: 1,
+                backgroundColor: colors.info,
+                borderRadius: borderRadius.lg,
+                paddingVertical: spacing.md,
+                paddingHorizontal: spacing.sm,
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginRight: spacing.sm,
+                ...shadows.sm,
+              }}
+              activeOpacity={0.8}
+            >
+              <Text style={{
+                color: colors.textLight,
+                textAlign: 'center',
+                fontWeight: typography.semibold,
+                fontSize: typography.sm,
+                letterSpacing: 0.2,
+              }}>
+                View Items
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => navigation.navigate('Stocks')}
+              style={{
+                flex: 1,
+                backgroundColor: colors.accent,
+                borderRadius: borderRadius.lg,
+                paddingVertical: spacing.md,
+                paddingHorizontal: spacing.sm,
+                alignItems: 'center',
+                justifyContent: 'center',
+                ...shadows.sm,
+              }}
+              activeOpacity={0.8}
+            >
+              <Text style={{
+                color: colors.textLight,
+                textAlign: 'center',
+                fontWeight: typography.semibold,
+                fontSize: typography.sm,
+                letterSpacing: 0.2,
+              }}>
+                Stocks
+              </Text>
+            </TouchableOpacity>
+          </View>
+
           {/* Auto-Calculate Best Sellers */}
           <TouchableOpacity
             onPress={handleAutoCalculateBestSellers}
             style={{
-              backgroundColor: colors.accent,
-              borderRadius: borderRadius.lg,
-              paddingVertical: spacing.lg,
-              paddingHorizontal: spacing.md,
+              backgroundColor: colors.bgPrimary,
+              borderRadius: borderRadius.xl,
+              paddingVertical: spacing.md,
+              paddingHorizontal: spacing.lg,
               marginBottom: spacing.md,
-              ...shadows.md,
+              borderWidth: 2,
+              borderColor: colors.accent,
+              alignItems: 'center',
+              justifyContent: 'center',
+              ...shadows.sm,
             }}
-            activeOpacity={0.85}
+            activeOpacity={0.8}
           >
             <Text style={{
-              color: colors.textLight,
+              color: colors.accent,
               textAlign: 'center',
               fontWeight: typography.bold,
-              fontSize: typography.lg,
+              fontSize: typography.base,
+              letterSpacing: 0.3,
             }}>
               {icons.best} Auto-Calculate Best Sellers
             </Text>
           </TouchableOpacity>
 
-          {/* View Items Button */}
-          <TouchableOpacity
-            onPress={() => navigation.navigate('Items')}
-            style={{
-              backgroundColor: colors.info,
-              borderRadius: borderRadius.lg,
-              paddingVertical: spacing.lg,
-              paddingHorizontal: spacing.md,
-              marginBottom: spacing.md,
-              ...shadows.md,
-            }}
-            activeOpacity={0.85}
-          >
-            <Text style={{
-              color: colors.textLight,
-              textAlign: 'center',
-              fontWeight: typography.bold,
-              fontSize: typography.lg,
-            }}>
-              📦 View All Items
-            </Text>
-          </TouchableOpacity>
-
-          {/* Stocks Button */}
-          <TouchableOpacity
-            onPress={() => navigation.navigate('Stocks')}
-            style={{
-              backgroundColor: colors.accent,
-              borderRadius: borderRadius.lg,
-              paddingVertical: spacing.lg,
-              paddingHorizontal: spacing.md,
-              marginBottom: spacing.md,
-              ...shadows.md,
-            }}
-            activeOpacity={0.85}
-          >
-            <Text style={{
-              color: colors.textLight,
-              textAlign: 'center',
-              fontWeight: typography.bold,
-              fontSize: typography.lg,
-            }}>
-              📦 Stocks
-            </Text>
-          </TouchableOpacity>
-
           {/* Export/Import Buttons */}
-          <View style={{ flexDirection: 'row' }}>
+          <View style={{ 
+            flexDirection: 'row',
+          }}>
             <TouchableOpacity
               onPress={handleExportData}
               style={{
+                flex: 1,
                 backgroundColor: colors.primaryLight,
                 borderRadius: borderRadius.lg,
-                paddingVertical: spacing.lg,
-                paddingHorizontal: spacing.md,
-                flex: 1,
-                marginRight: spacing.md,
+                paddingVertical: spacing.md,
+                paddingHorizontal: spacing.sm,
                 alignItems: 'center',
-                ...shadows.md,
+                justifyContent: 'center',
+                marginRight: spacing.sm,
+                ...shadows.sm,
               }}
-              activeOpacity={0.85}
+              activeOpacity={0.8}
             >
               <Text style={{
                 color: colors.textLight,
                 textAlign: 'center',
-                fontWeight: typography.bold,
-                fontSize: typography.base,
+                fontWeight: typography.semibold,
+                fontSize: typography.sm,
+                letterSpacing: 0.2,
               }}>
                 {icons.export} Export
               </Text>
@@ -424,26 +584,100 @@ const ManageItemsScreen = ({ route }) => {
             <TouchableOpacity
               onPress={handleImportData}
               style={{
+                flex: 1,
                 backgroundColor: colors.primary,
                 borderRadius: borderRadius.lg,
-                paddingVertical: spacing.lg,
-                paddingHorizontal: spacing.md,
-                flex: 1,
+                paddingVertical: spacing.md,
+                paddingHorizontal: spacing.sm,
                 alignItems: 'center',
-                ...shadows.md,
+                justifyContent: 'center',
+                ...shadows.sm,
               }}
-              activeOpacity={0.85}
+              activeOpacity={0.8}
             >
               <Text style={{
                 color: colors.textLight,
                 textAlign: 'center',
-                fontWeight: typography.bold,
-                fontSize: typography.base,
+                fontWeight: typography.semibold,
+                fontSize: typography.sm,
+                letterSpacing: 0.2,
               }}>
                 {icons.import} Import
               </Text>
             </TouchableOpacity>
           </View>
+
+          {/* ==================================================================== */}
+          {/* TEST DATA BUTTONS - Comment out this entire section to disable */}
+          {/* ==================================================================== */}
+          <View style={{
+            marginTop: spacing.lg,
+            paddingTop: spacing.lg,
+            borderTopWidth: 2,
+            borderTopColor: colors.border,
+          }}>
+            <Text style={{
+              fontSize: typography.sm,
+              fontWeight: typography.bold,
+              color: colors.textSecondary,
+              marginBottom: spacing.md,
+              textAlign: 'center',
+            }}>
+              🧪 TEST DATA GENERATORS
+            </Text>
+            
+            <TouchableOpacity
+              onPress={generateRandomSales}
+              style={{
+                backgroundColor: colors.warning,
+                borderRadius: borderRadius.lg,
+                paddingVertical: spacing.md,
+                paddingHorizontal: spacing.sm,
+                marginBottom: spacing.sm,
+                alignItems: 'center',
+                justifyContent: 'center',
+                ...shadows.sm,
+              }}
+              activeOpacity={0.8}
+            >
+              <Text style={{
+                color: colors.textLight,
+                textAlign: 'center',
+                fontWeight: typography.semibold,
+                fontSize: typography.sm,
+                letterSpacing: 0.2,
+              }}>
+                Generate Random Sales (40 transactions)
+              </Text>
+            </TouchableOpacity>
+            
+            <TouchableOpacity
+              onPress={generateRandomStockPurchases}
+              style={{
+                backgroundColor: colors.warning,
+                borderRadius: borderRadius.lg,
+                paddingVertical: spacing.md,
+                paddingHorizontal: spacing.sm,
+                alignItems: 'center',
+                justifyContent: 'center',
+                ...shadows.sm,
+              }}
+              activeOpacity={0.8}
+            >
+              <Text style={{
+                color: colors.textLight,
+                textAlign: 'center',
+                fontWeight: typography.semibold,
+                fontSize: typography.sm,
+                letterSpacing: 0.2,
+              }}>
+                Generate Random Stock Purchases (15 transactions)
+              </Text>
+            </TouchableOpacity>
+          </View>
+          {/* ==================================================================== */}
+          {/* END TEST DATA BUTTONS */}
+          {/* ==================================================================== */}
         </View>
 
       </ScrollView>

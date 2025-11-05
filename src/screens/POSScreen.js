@@ -51,6 +51,10 @@ const POSScreen = () => {
       filtered = filtered.filter((item) => item.category === 'Hot');
     } else if (activeFilter === 'Cool') {
       filtered = filtered.filter((item) => item.category === 'Cool');
+    } else if (activeFilter === 'Ice') {
+      filtered = filtered.filter((item) => item.category === 'Ice');
+    } else if (activeFilter === 'Others') {
+      filtered = filtered.filter((item) => item.category === 'Others');
     } else if (activeFilter === 'Best Selling') {
       filtered = filtered.filter((item) => item.isBestSelling === true);
     }
@@ -111,8 +115,18 @@ const POSScreen = () => {
         );
       } else {
         const initial = item.name.charAt(0).toUpperCase();
-        const bgColor = item.category === 'Hot' ? colors.hotBg : colors.coolBg;
-        const accentColor = item.category === 'Hot' ? colors.hotAccent : colors.coolAccent;
+        let bgColor = colors.coolBg;
+        let accentColor = colors.coolAccent;
+        if (item.category === 'Hot') {
+          bgColor = colors.hotBg;
+          accentColor = colors.hotAccent;
+        } else if (item.category === 'Ice') {
+          bgColor = colors.iceBg;
+          accentColor = colors.iceAccent;
+        } else if (item.category === 'Others') {
+          bgColor = colors.othersBg;
+          accentColor = colors.othersAccent;
+        }
         
         return (
           <View style={{
@@ -221,60 +235,73 @@ const POSScreen = () => {
         }}>
           Point of Sale
         </Text>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-          {['All', 'Hot', 'Cool', 'Best Selling'].map((filter, index) => {
-            const isActive = activeFilter === filter;
-            return (
-              <TouchableOpacity
-                key={filter}
-                onPress={() => setActiveFilter(filter)}
-                style={{
-                  paddingHorizontal: spacing.lg,
-                  paddingVertical: spacing.sm,
-                  borderRadius: borderRadius.full,
-                  backgroundColor: isActive ? 'transparent' : colors.bgPrimary,
-                  marginRight: index < 3 ? spacing.sm : 0,
-                  marginBottom: spacing.xs,
-                  ...shadows.sm,
-                  overflow: 'hidden',
-                }}
-                activeOpacity={0.8}
-              >
-                {isActive && (
-                  <View style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    flexDirection: 'row',
+        {/* Filter Buttons - Professional Segmented Control */}
+        <View style={{
+          backgroundColor: colors.bgTertiary,
+          borderRadius: borderRadius.xl,
+          padding: spacing.xs,
+          ...shadows.sm,
+        }}>
+          <View style={{ flexDirection: 'row' }}>
+            {['All', 'Hot', 'Cool', 'Ice', 'Others', 'Best Selling'].map((filter, index) => {
+              const isActive = activeFilter === filter;
+              return (
+                <TouchableOpacity
+                  key={filter}
+                  onPress={() => setActiveFilter(filter)}
+                  style={{
+                    flex: 1,
+                    paddingVertical: spacing.sm,
+                    paddingHorizontal: spacing.xs,
+                    borderRadius: borderRadius.lg,
+                    backgroundColor: isActive ? colors.primary : 'transparent',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    marginHorizontal: spacing.xs / 2,
+                  }}
+                  activeOpacity={0.7}
+                >
+                  {isActive && (
+                    <View style={{
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      flexDirection: 'row',
+                      borderRadius: borderRadius.lg,
+                    }}>
+                      {/* Red half - left side */}
+                      <View style={{
+                        flex: 1,
+                        backgroundColor: colors.filterRed,
+                        borderTopLeftRadius: borderRadius.lg,
+                        borderBottomLeftRadius: borderRadius.lg,
+                      }} />
+                      {/* Blue half - right side */}
+                      <View style={{
+                        flex: 1,
+                        backgroundColor: colors.filterBlue,
+                        borderTopRightRadius: borderRadius.lg,
+                        borderBottomRightRadius: borderRadius.lg,
+                      }} />
+                    </View>
+                  )}
+                  <Text style={{
+                    fontWeight: isActive ? typography.bold : typography.semibold,
+                    fontSize: typography.xs,
+                    color: isActive ? colors.textLight : colors.textSecondary,
+                    textAlign: 'center',
+                    letterSpacing: 0.3,
+                    position: 'relative',
+                    zIndex: 1,
                   }}>
-                    {/* Red half - left side */}
-                    <View style={{
-                      flex: 1,
-                      backgroundColor: colors.filterRed,
-                    }} />
-                    {/* Blue half - right side */}
-                    <View style={{
-                      flex: 1,
-                      backgroundColor: colors.filterBlue,
-                    }} />
-                  </View>
-                )}
-                <Text style={{
-                  fontWeight: isActive ? typography.bold : typography.semibold,
-                  fontSize: typography.base,
-                  color: isActive ? colors.textLight : colors.textSecondary,
-                  textAlign: 'center',
-                  letterSpacing: typography.letterSpacing.normal,
-                  position: 'relative',
-                  zIndex: 1,
-                }}>
-                  {filter}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
+                    {filter}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
         </View>
       </GradientHeader>
 

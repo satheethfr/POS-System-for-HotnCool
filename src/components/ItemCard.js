@@ -19,8 +19,23 @@ const ItemCard = ({ item, onPress }) => {
       );
     } else {
       const initial = item.name.charAt(0).toUpperCase();
-      const bgColor = item.category === 'Hot' ? colors.hotBg : colors.coolBg;
-      const accentColor = item.category === 'Hot' ? colors.hotAccent : colors.coolAccent;
+      let bgColor = colors.coolBg;
+      let accentColor = colors.coolAccent;
+      let categoryIcon = icons.cool;
+      
+      if (item.category === 'Hot') {
+        bgColor = colors.hotBg;
+        accentColor = colors.hotAccent;
+        categoryIcon = icons.hot;
+      } else if (item.category === 'Ice') {
+        bgColor = colors.iceBg;
+        accentColor = colors.iceAccent;
+        categoryIcon = icons.ice;
+      } else if (item.category === 'Others') {
+        bgColor = colors.othersBg;
+        accentColor = colors.othersAccent;
+        categoryIcon = icons.others;
+      }
       
       return (
         <View style={{
@@ -37,7 +52,7 @@ const ItemCard = ({ item, onPress }) => {
             fontWeight: typography.extrabold,
             color: accentColor,
           }}>
-            {item.category === 'Hot' ? icons.hot : icons.cool} {initial}
+            {categoryIcon} {initial}
           </Text>
         </View>
       );
