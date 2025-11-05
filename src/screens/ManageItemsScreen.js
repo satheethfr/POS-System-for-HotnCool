@@ -7,16 +7,20 @@ import {
   Alert,
   ScrollView,
 } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { getItems, saveItems, getHistory } from '../utils/storage';
 import { exportAllData, importAllData } from '../utils/storage';
 import Share from 'react-native-share';
 import DocumentPicker from 'react-native-document-picker';
 import ItemCard from '../components/ItemCard';
 import ItemForm from '../components/ItemForm';
+import GradientHeader from '../components/GradientHeader';
+import GradientBackground from '../components/GradientBackground';
 import { getDefaultItems } from '../utils/defaultData';
+import { colors, typography, spacing, borderRadius, shadows, icons } from '../constants/theme';
 
-const ManageItemsScreen = () => {
+const ManageItemsScreen = ({ route }) => {
+  const navigation = useNavigation();
   const [items, setItems] = useState([]);
   const [formVisible, setFormVisible] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
@@ -24,21 +28,26 @@ const ManageItemsScreen = () => {
   useFocusEffect(
     useCallback(() => {
       loadItems();
-    }, [])
+      // Check if we need to open edit form from route params
+      if (route?.params?.editItem) {
+        setEditingItem(route.params.editItem);
+        setFormVisible(true);
+        // Clear the params after using them
+        navigation.setParams({ editItem: undefined });
+      }
+    }, [navigation, route])
   );
 
   const loadItems = async () => {
     try {
       const loadedItems = await getItems();
       if (loadedItems.length === 0) {
-        // Initialize with default items - wrap in try-catch to handle UUID errors
         try {
           const defaultItems = getDefaultItems();
           await saveItems(defaultItems);
           setItems(defaultItems);
         } catch (uuidError) {
           console.error('Error generating default items (UUID issue):', uuidError);
-          // If UUID fails, continue with empty items - user can add manually
           setItems([]);
         }
       } else {
@@ -46,7 +55,6 @@ const ManageItemsScreen = () => {
       }
     } catch (error) {
       console.error('Error loading items:', error);
-      // Try to continue with empty items if there's an error
       setItems([]);
     }
   };
@@ -82,17 +90,25 @@ const ManageItemsScreen = () => {
 
   const handleSaveItem = async (itemData) => {
     let updatedItems;
+    const isNewItem = !editingItem;
+    
     if (editingItem) {
-      // Update existing item
       updatedItems = items.map((item) =>
         item.id === itemData.id ? itemData : item
       );
     } else {
-      // Add new item
       updatedItems = [...items, itemData];
     }
     await saveItems(updatedItems);
     setItems(updatedItems);
+    // Close form
+    setFormVisible(false);
+    setEditingItem(null);
+    
+    // Navigate to Items page after adding new item (not when editing)
+    if (isNewItem) {
+      navigation.navigate('Items');
+    }
   };
 
   const handleAutoCalculateBestSellers = async () => {
@@ -106,7 +122,6 @@ const ManageItemsScreen = () => {
           onPress: async () => {
             const history = await getHistory();
 
-            // Count total quantity sold for each item
             const itemSales = {};
             history.forEach((bill) => {
               bill.items.forEach((billItem) => {
@@ -118,13 +133,11 @@ const ManageItemsScreen = () => {
               });
             });
 
-            // Sort items by sales quantity
             const sortedItems = Object.entries(itemSales)
               .sort(([, a], [, b]) => b - a)
               .slice(0, 10)
               .map(([itemId]) => itemId);
 
-            // Update items with best selling flags
             const updatedItems = items.map((item) => ({
               ...item,
               isBestSelling: sortedItems.includes(item.id),
@@ -206,23 +219,63 @@ const ManageItemsScreen = () => {
   };
 
   const renderItem = ({ item }) => (
-    <View style={{ backgroundColor: '#fff', borderRadius: 8, padding: 12, marginBottom: 12, marginHorizontal: 16, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 1 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-        <View style={{ flex: 1, marginRight: 12 }}>
+    <View style={{
+      backgroundColor: colors.bgPrimary,
+      borderRadius: borderRadius.lg,
+      padding: spacing.md,
+      marginBottom: spacing.md,
+      marginHorizontal: spacing.lg,
+      ...shadows.md,
+    }}>
+      <View style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+      }}>
+        <View style={{ flex: 1, marginRight: spacing.md }}>
           <ItemCard item={item} onPress={() => {}} />
         </View>
         <View>
           <TouchableOpacity
             onPress={() => handleEditItem(item)}
-            style={{ backgroundColor: '#3b82f6', paddingHorizontal: 16, paddingVertical: 8, borderRadius: 8, marginBottom: 8 }}
+            style={{
+              backgroundColor: colors.primary,
+              paddingHorizontal: spacing.lg,
+              paddingVertical: spacing.sm,
+              borderRadius: borderRadius.md,
+              alignItems: 'center',
+              minWidth: 80,
+              marginBottom: spacing.sm,
+            }}
+            activeOpacity={0.85}
           >
-            <Text style={{ color: '#fff', fontWeight: '600' }}>Edit</Text>
+            <Text style={{
+              color: colors.textLight,
+              fontWeight: typography.semibold,
+              fontSize: typography.sm,
+            }}>
+              {icons.edit} Edit
+            </Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => handleDeleteItem(item)}
-            style={{ backgroundColor: '#ef4444', paddingHorizontal: 16, paddingVertical: 8, borderRadius: 8 }}
+            style={{
+              backgroundColor: colors.secondary,
+              paddingHorizontal: spacing.lg,
+              paddingVertical: spacing.sm,
+              borderRadius: borderRadius.md,
+              alignItems: 'center',
+              minWidth: 80,
+            }}
+            activeOpacity={0.85}
           >
-            <Text style={{ color: '#fff', fontWeight: '600' }}>Delete</Text>
+            <Text style={{
+              color: colors.textLight,
+              fontWeight: typography.semibold,
+              fontSize: typography.sm,
+            }}>
+              {icons.delete} Delete
+            </Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -230,60 +283,146 @@ const ManageItemsScreen = () => {
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: '#f9fafb' }}>
-      <View style={{ backgroundColor: '#3b82f6', padding: 16, paddingTop: 48 }}>
-        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#fff', textAlign: 'center' }}>
-          Manage Items
+    <GradientBackground style={{ backgroundColor: colors.bgSecondary }}>
+      {/* Modern Header - Red to Blue Gradient */}
+      <GradientHeader style={{
+        paddingTop: spacing['3xl'],
+        paddingBottom: spacing.xl,
+        paddingHorizontal: spacing.lg,
+        ...shadows.xl,
+      }}>
+        <Text style={{
+          fontSize: typography['2xl'],
+          fontWeight: typography.extrabold,
+          color: colors.textLight,
+          textAlign: 'center',
+          letterSpacing: 0.5,
+        }}>
+          {icons.manage} Manage Items
         </Text>
-      </View>
+      </GradientHeader>
 
-      <ScrollView style={{ flex: 1 }}>
-        <View style={{ padding: 16 }}>
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: spacing.xl + 60 }}>
+        <View style={{ padding: spacing.lg }}>
+          {/* Add New Item Button */}
           <TouchableOpacity
             onPress={handleAddItem}
-            style={{ backgroundColor: '#22c55e', borderRadius: 8, padding: 16, marginBottom: 12 }}
+            style={{
+              backgroundColor: colors.success,
+              borderRadius: borderRadius.lg,
+              paddingVertical: spacing.lg,
+              paddingHorizontal: spacing.md,
+              marginBottom: spacing.md,
+              ...shadows.md,
+            }}
+            activeOpacity={0.85}
           >
-            <Text style={{ color: '#fff', textAlign: 'center', fontWeight: 'bold', fontSize: 18 }}>
-              + Add New Item
+            <Text style={{
+              color: colors.textLight,
+              textAlign: 'center',
+              fontWeight: typography.bold,
+              fontSize: typography.lg,
+            }}>
+              {icons.add} Add New Item
             </Text>
           </TouchableOpacity>
 
+          {/* Auto-Calculate Best Sellers */}
           <TouchableOpacity
             onPress={handleAutoCalculateBestSellers}
-            style={{ backgroundColor: '#eab308', borderRadius: 8, padding: 16, marginBottom: 12 }}
+            style={{
+              backgroundColor: colors.accent,
+              borderRadius: borderRadius.lg,
+              paddingVertical: spacing.lg,
+              paddingHorizontal: spacing.md,
+              marginBottom: spacing.md,
+              ...shadows.md,
+            }}
+            activeOpacity={0.85}
           >
-            <Text style={{ color: '#fff', textAlign: 'center', fontWeight: 'bold', fontSize: 18 }}>
-              Auto-Calculate Best Sellers
+            <Text style={{
+              color: colors.textLight,
+              textAlign: 'center',
+              fontWeight: typography.bold,
+              fontSize: typography.lg,
+            }}>
+              {icons.best} Auto-Calculate Best Sellers
             </Text>
           </TouchableOpacity>
 
+          {/* View Items Button */}
+          <TouchableOpacity
+            onPress={() => navigation.navigate('Items')}
+            style={{
+              backgroundColor: colors.info,
+              borderRadius: borderRadius.lg,
+              paddingVertical: spacing.lg,
+              paddingHorizontal: spacing.md,
+              marginBottom: spacing.md,
+              ...shadows.md,
+            }}
+            activeOpacity={0.85}
+          >
+            <Text style={{
+              color: colors.textLight,
+              textAlign: 'center',
+              fontWeight: typography.bold,
+              fontSize: typography.lg,
+            }}>
+              📦 View All Items
+            </Text>
+          </TouchableOpacity>
+
+          {/* Export/Import Buttons */}
           <View style={{ flexDirection: 'row' }}>
             <TouchableOpacity
               onPress={handleExportData}
-              style={{ backgroundColor: '#a855f7', borderRadius: 8, padding: 16, flex: 1, marginRight: 12 }}
+              style={{
+                backgroundColor: colors.primaryLight,
+                borderRadius: borderRadius.lg,
+                paddingVertical: spacing.lg,
+                paddingHorizontal: spacing.md,
+                flex: 1,
+                marginRight: spacing.md,
+                alignItems: 'center',
+                ...shadows.md,
+              }}
+              activeOpacity={0.85}
             >
-              <Text style={{ color: '#fff', textAlign: 'center', fontWeight: 'bold' }}>
-                Export Data
+              <Text style={{
+                color: colors.textLight,
+                textAlign: 'center',
+                fontWeight: typography.bold,
+                fontSize: typography.base,
+              }}>
+                {icons.export} Export
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
               onPress={handleImportData}
-              style={{ backgroundColor: '#6366f1', borderRadius: 8, padding: 16, flex: 1 }}
+              style={{
+                backgroundColor: colors.primary,
+                borderRadius: borderRadius.lg,
+                paddingVertical: spacing.lg,
+                paddingHorizontal: spacing.md,
+                flex: 1,
+                alignItems: 'center',
+                ...shadows.md,
+              }}
+              activeOpacity={0.85}
             >
-              <Text style={{ color: '#fff', textAlign: 'center', fontWeight: 'bold' }}>
-                Import Data
+              <Text style={{
+                color: colors.textLight,
+                textAlign: 'center',
+                fontWeight: typography.bold,
+                fontSize: typography.base,
+              }}>
+                {icons.import} Import
               </Text>
             </TouchableOpacity>
           </View>
         </View>
 
-        <Text style={{ fontSize: 18, fontWeight: 'bold', paddingHorizontal: 16, marginBottom: 8 }}>Items ({items.length})</Text>
-        <FlatList
-          data={items}
-          renderItem={renderItem}
-          keyExtractor={(item) => item.id}
-          scrollEnabled={false}
-        />
       </ScrollView>
 
       <ItemForm
@@ -295,7 +434,7 @@ const ManageItemsScreen = () => {
         item={editingItem}
         onSave={handleSaveItem}
       />
-    </View>
+    </GradientBackground>
   );
 };
 

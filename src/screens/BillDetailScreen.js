@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, ScrollView } from 'react-native';
+import { colors, typography, spacing, borderRadius, shadows, icons } from '../constants/theme';
 
 const BillDetailScreen = ({ route }) => {
   const { bill } = route.params;
@@ -17,40 +18,108 @@ const BillDetailScreen = ({ route }) => {
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: '#f9fafb' }}>
-      <View style={{ backgroundColor: '#3b82f6', padding: 16, paddingTop: 48 }}>
-        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#fff', textAlign: 'center' }}>
-          Bill Details
-        </Text>
-        <Text style={{ color: '#fff', textAlign: 'center', marginTop: 8 }}>
-          {formatDate(bill.date)}
-        </Text>
-      </View>
+    <View style={{ flex: 1, backgroundColor: colors.bgSecondary }}>
+      <ScrollView style={{
+        flex: 1,
+        paddingHorizontal: spacing.lg,
+        paddingTop: spacing.lg,
+      }}>
+        {/* Date Card */}
+        <View style={{
+          backgroundColor: colors.bgPrimary,
+          borderRadius: borderRadius.lg,
+          padding: spacing.lg,
+          marginBottom: spacing.lg,
+          ...shadows.md,
+        }}>
+          <Text style={{
+            fontSize: typography.sm,
+            color: colors.textSecondary,
+            fontWeight: typography.medium,
+            marginBottom: spacing.xs,
+          }}>
+            {icons.history} Purchase Date
+          </Text>
+          <Text style={{
+            fontSize: typography.lg,
+            fontWeight: typography.bold,
+            color: colors.textPrimary,
+          }}>
+            {formatDate(bill.date)}
+          </Text>
+        </View>
 
-      <ScrollView style={{ flex: 1, paddingHorizontal: 16, paddingTop: 16 }}>
+        {/* Items List */}
         {bill.items.map((item) => (
           <View
             key={item.id}
-            style={{ backgroundColor: '#fff', borderRadius: 8, padding: 16, marginBottom: 12, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 1 }}
+            style={{
+              backgroundColor: colors.bgPrimary,
+              borderRadius: borderRadius.lg,
+              padding: spacing.lg,
+              marginBottom: spacing.md,
+              ...shadows.md,
+            }}
           >
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+            <View style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 18, fontWeight: 'bold', marginBottom: 4 }}>{item.name}</Text>
-                <Text style={{ color: '#4b5563' }}>
+                <Text style={{
+                  fontSize: typography.lg,
+                  fontWeight: typography.bold,
+                  color: colors.textPrimary,
+                  marginBottom: spacing.xs,
+                }}>
+                  {item.name}
+                </Text>
+                <Text style={{
+                  color: colors.textSecondary,
+                  fontSize: typography.sm,
+                  fontWeight: typography.medium,
+                }}>
                   ${item.price.toFixed(2)} × {item.quantity}
                 </Text>
               </View>
-              <Text style={{ fontSize: 20, fontWeight: 'bold' }}>
+              <Text style={{
+                fontSize: typography.xl,
+                fontWeight: typography.extrabold,
+                color: colors.primary,
+              }}>
                 ${(item.price * item.quantity).toFixed(2)}
               </Text>
             </View>
           </View>
         ))}
 
-        <View style={{ backgroundColor: '#fff', borderRadius: 8, padding: 16, marginTop: 16, marginBottom: 16 }}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Text style={{ fontSize: 24, fontWeight: 'bold' }}>Total:</Text>
-            <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#2563eb' }}>
+        {/* Total Card */}
+        <View style={{
+          backgroundColor: colors.primary,
+          borderRadius: borderRadius.lg,
+          padding: spacing.lg,
+          marginTop: spacing.md,
+          marginBottom: spacing.lg,
+          ...shadows.xl,
+        }}>
+          <View style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}>
+            <Text style={{
+              fontSize: typography['2xl'],
+              fontWeight: typography.extrabold,
+              color: colors.textLight,
+            }}>
+              Total:
+            </Text>
+            <Text style={{
+              fontSize: typography['3xl'],
+              fontWeight: typography.extrabold,
+              color: colors.textLight,
+            }}>
               ${bill.totalAmount.toFixed(2)}
             </Text>
           </View>

@@ -1,13 +1,15 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, FlatList, TouchableOpacity } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, Image } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useBill } from '../context/BillContext';
 import { getItems } from '../utils/storage';
 import { addBillToHistory } from '../utils/storage';
 import { v4 as uuidv4 } from '../utils/uuid';
-// ItemCard and FilterBar are now converted to inline styles, but we're using custom implementations in this screen
 import NumericKeypadModal from '../components/NumericKeypadModal';
 import BillSummaryModal from '../components/BillSummaryModal';
+import GradientHeader from '../components/GradientHeader';
+import GradientBackground from '../components/GradientBackground';
+import { colors, typography, spacing, borderRadius, shadows, icons } from '../constants/theme';
 
 const POSScreen = () => {
   const [items, setItems] = useState([]);
@@ -19,7 +21,6 @@ const POSScreen = () => {
 
   const { addItem, billItems, clearBill, getTotal } = useBill();
 
-  // Reload items whenever the screen comes into focus (including when returning from ManageItemsScreen)
   useFocusEffect(
     useCallback(() => {
       console.log('POSScreen focused - reloading items...');
@@ -89,89 +90,274 @@ const POSScreen = () => {
     }
   };
 
-  const renderItem = ({ item }) => (
-    <TouchableOpacity
-      onPress={() => handleItemPress(item)}
-      style={{
-        backgroundColor: '#fff',
-        borderRadius: 8,
-        marginBottom: 16,
-        marginHorizontal: 4,
-        flex: 1,
-        overflow: 'hidden',
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 4,
-        elevation: 3,
-      }}
-      activeOpacity={0.7}
-    >
-      <View style={{ width: '100%', height: 128, backgroundColor: item.category === 'Hot' ? '#fee2e2' : '#dbeafe', alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#4b5563' }}>
-          {item.name.charAt(0).toUpperCase()}
-        </Text>
-      </View>
-      <View style={{ padding: 12 }}>
-        <Text style={{ fontSize: 16, fontWeight: 'bold', marginBottom: 4 }} numberOfLines={1}>
-          {item.name}
-        </Text>
-        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#2563eb' }}>
-          ${item.price.toFixed(2)}
-        </Text>
-      </View>
-    </TouchableOpacity>
-  );
+  const getFilterIcon = (filter) => {
+    return ''; // Icons removed - text only
+  };
+
+  const renderItem = ({ item }) => {
+    const renderImage = () => {
+      if (item.imageUri && item.imageUri !== 'placeholder') {
+        return (
+          <Image
+            source={{ uri: item.imageUri }}
+            style={{
+              width: '100%',
+              height: 140,
+              borderTopLeftRadius: borderRadius.lg,
+              borderTopRightRadius: borderRadius.lg,
+            }}
+            resizeMode="cover"
+          />
+        );
+      } else {
+        const initial = item.name.charAt(0).toUpperCase();
+        const bgColor = item.category === 'Hot' ? colors.hotBg : colors.coolBg;
+        const accentColor = item.category === 'Hot' ? colors.hotAccent : colors.coolAccent;
+        
+        return (
+          <View style={{
+            width: '100%',
+            height: 140,
+            backgroundColor: bgColor,
+            alignItems: 'center',
+            justifyContent: 'center',
+            borderTopLeftRadius: borderRadius.lg,
+            borderTopRightRadius: borderRadius.lg,
+          }}>
+            <Text style={{
+              fontSize: typography['4xl'],
+              fontWeight: typography.extrabold,
+              color: accentColor,
+            }}>
+              {initial}
+            </Text>
+          </View>
+        );
+      }
+    };
+
+    return (
+      <TouchableOpacity
+        onPress={() => handleItemPress(item)}
+        style={{
+          backgroundColor: colors.bgSecondary,
+          borderRadius: borderRadius.xl,
+          marginBottom: spacing.lg,
+          marginHorizontal: spacing.sm,
+          flex: 1,
+          overflow: 'hidden',
+          ...shadows.lg,
+          borderWidth: 1,
+          borderColor: colors.borderLight,
+        }}
+        activeOpacity={0.8}
+      >
+        <View style={{ position: 'relative' }}>
+          {renderImage()}
+          {item.isBestSelling && (
+            <View style={{
+              position: 'absolute',
+              top: spacing.md,
+              right: spacing.md,
+              backgroundColor: colors.bestSelling,
+              paddingHorizontal: spacing.md,
+              paddingVertical: spacing.sm,
+              borderRadius: borderRadius.full,
+              ...shadows.md,
+              borderWidth: 2,
+              borderColor: colors.bestSellingLight,
+            }}>
+              <Text style={{
+                fontSize: typography.sm,
+                fontWeight: typography.black,
+                color: colors.bestSellingText,
+                letterSpacing: typography.letterSpacing.wide,
+              }}>
+                ⭐ BEST
+              </Text>
+            </View>
+          )}
+        </View>
+        <View style={{ padding: spacing.lg }}>
+          <Text style={{
+            fontSize: typography.lg,
+            fontWeight: typography.extrabold,
+            marginBottom: spacing.sm,
+            color: colors.textPrimary,
+            letterSpacing: typography.letterSpacing.tight,
+          }} numberOfLines={1}>
+            {item.name}
+          </Text>
+          <Text style={{
+            fontSize: typography.xl,
+            fontWeight: typography.black,
+            color: colors.primary,
+            letterSpacing: typography.letterSpacing.normal,
+          }}>
+            ${item.price.toFixed(2)}
+          </Text>
+        </View>
+      </TouchableOpacity>
+    );
+  };
 
   const total = getTotal();
 
   return (
-    <View style={{ flex: 1, backgroundColor: '#f9fafb' }}>
-      <View style={{ padding: 16, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#e5e7eb' }}>
-        <Text style={{ fontSize: 20, fontWeight: 'bold', marginBottom: 8 }}>POS Screen</Text>
-        <View style={{ flexDirection: 'row' }}>
-          {['All', 'Hot', 'Cool', 'Best Selling'].map((filter, index) => (
-            <TouchableOpacity
-              key={filter}
-              onPress={() => setActiveFilter(filter)}
-              style={{
-                paddingHorizontal: 16,
-                paddingVertical: 8,
-                borderRadius: 20,
-                backgroundColor: activeFilter === filter ? '#3b82f6' : '#e5e7eb',
-                marginRight: index < 3 ? 8 : 0,
-              }}
-            >
-              <Text style={{ fontWeight: '600', color: activeFilter === filter ? '#fff' : '#374151' }}>
-                {filter}
-              </Text>
-            </TouchableOpacity>
-          ))}
+    <GradientBackground style={{ backgroundColor: colors.bgSecondary }}>
+      {/* Modern Header - Red to Blue Gradient */}
+      <GradientHeader style={{
+        paddingTop: spacing['3xl'],
+        paddingBottom: spacing.xl,
+        paddingHorizontal: spacing.lg,
+        ...shadows.xl,
+      }}>
+        <Text style={{
+          fontSize: typography['2xl'],
+          fontWeight: typography.extrabold,
+          color: colors.textLight,
+          marginBottom: spacing.md,
+          letterSpacing: 0.5,
+        }}>
+          Point of Sale
+        </Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+          {['All', 'Hot', 'Cool', 'Best Selling'].map((filter, index) => {
+            const isActive = activeFilter === filter;
+            return (
+              <TouchableOpacity
+                key={filter}
+                onPress={() => setActiveFilter(filter)}
+                style={{
+                  paddingHorizontal: spacing.lg,
+                  paddingVertical: spacing.sm,
+                  borderRadius: borderRadius.full,
+                  backgroundColor: isActive ? 'transparent' : colors.bgPrimary,
+                  marginRight: index < 3 ? spacing.sm : 0,
+                  marginBottom: spacing.xs,
+                  ...shadows.sm,
+                  overflow: 'hidden',
+                }}
+                activeOpacity={0.8}
+              >
+                {isActive && (
+                  <View style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    flexDirection: 'row',
+                  }}>
+                    {/* Red half - left side */}
+                    <View style={{
+                      flex: 1,
+                      backgroundColor: colors.filterRed,
+                    }} />
+                    {/* Blue half - right side */}
+                    <View style={{
+                      flex: 1,
+                      backgroundColor: colors.filterBlue,
+                    }} />
+                  </View>
+                )}
+                <Text style={{
+                  fontWeight: isActive ? typography.bold : typography.semibold,
+                  fontSize: typography.base,
+                  color: isActive ? colors.textLight : colors.textSecondary,
+                  textAlign: 'center',
+                  letterSpacing: typography.letterSpacing.normal,
+                  position: 'relative',
+                  zIndex: 1,
+                }}>
+                  {filter}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
         </View>
-      </View>
+      </GradientHeader>
 
       <FlatList
         data={filteredItems}
         renderItem={renderItem}
         keyExtractor={(item) => item.id}
         numColumns={2}
-        contentContainerStyle={{ padding: 8 }}
+        contentContainerStyle={{ padding: spacing.sm, paddingBottom: spacing.xl + 60 }}
         ListEmptyComponent={
-          <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 80 }}>
-            <Text style={{ color: '#6b7280', fontSize: 18 }}>No items found</Text>
+          <View style={{
+            flex: 1,
+            alignItems: 'center',
+            justifyContent: 'center',
+            paddingVertical: spacing['3xl'] * 2,
+          }}>
+            <Text style={{
+              color: colors.textTertiary,
+              fontSize: typography.lg,
+              fontWeight: typography.medium,
+            }}>
+              No items found
+            </Text>
           </View>
         }
       />
 
       {billItems.length > 0 && (
-        <TouchableOpacity
-          onPress={handleReviewBill}
-          style={{ backgroundColor: '#3b82f6', marginHorizontal: 16, marginBottom: 16, padding: 16, borderRadius: 8, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.25, shadowRadius: 3.84, elevation: 5 }}
-        >
-          <Text style={{ color: '#fff', textAlign: 'center', fontWeight: 'bold', fontSize: 18 }}>
-            Review Bill (Total: ${total.toFixed(2)})
-          </Text>
-        </TouchableOpacity>
+        <View style={{
+          flexDirection: 'row',
+          marginHorizontal: spacing.lg,
+          marginBottom: spacing.xl + 60,
+          ...shadows.xl,
+        }}>
+          <TouchableOpacity
+            onPress={() => clearBill()}
+            style={{
+              backgroundColor: colors.secondary,
+              flex: 1,
+              paddingVertical: spacing.lg,
+              paddingHorizontal: spacing.md,
+              borderRadius: borderRadius.xl,
+              marginRight: spacing.md,
+              alignItems: 'center',
+              justifyContent: 'center',
+              ...shadows.secondary,
+            }}
+            activeOpacity={0.85}
+          >
+            <Text style={{
+              color: colors.textLight,
+              textAlign: 'center',
+              fontWeight: typography.extrabold,
+              fontSize: typography.lg,
+              letterSpacing: typography.letterSpacing.wide,
+            }}>
+              Cancel
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={handleReviewBill}
+            style={{
+              backgroundColor: colors.primary,
+              flex: 2,
+              paddingVertical: spacing.lg,
+              paddingHorizontal: spacing.md,
+              borderRadius: borderRadius.xl,
+              ...shadows.primary,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+            activeOpacity={0.85}
+          >
+            <Text style={{
+              color: colors.textLight,
+              textAlign: 'center',
+              fontWeight: typography.bold,
+              fontSize: typography.lg,
+            }}>
+              Review Bill • ${total.toFixed(2)}
+            </Text>
+          </TouchableOpacity>
+        </View>
       )}
 
       <NumericKeypadModal
@@ -189,10 +375,8 @@ const POSScreen = () => {
         onClose={() => setBillSummaryVisible(false)}
         onConfirmSale={handleConfirmSale}
       />
-    </View>
+    </GradientBackground>
   );
 };
 
 export default POSScreen;
-
-
