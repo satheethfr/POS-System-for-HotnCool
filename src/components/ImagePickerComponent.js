@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, Image, Alert } from 'react-native';
+import Icon from 'react-native-vector-icons/Feather';
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
-import { colors, typography, spacing, borderRadius, shadows, icons } from '../constants/theme';
+import { colors, typography, spacing, borderRadius, shadows } from '../constants/theme';
 
 const ImagePickerComponent = ({ imageUri, onImageSelected, onRemove }) => {
   const handleImagePicker = () => {
@@ -78,23 +79,17 @@ const ImagePickerComponent = ({ imageUri, onImageSelected, onRemove }) => {
                 position: 'absolute',
                 top: spacing.sm,
                 right: spacing.sm,
-                backgroundColor: colors.secondary,
+                backgroundColor: colors.error,
                 borderRadius: borderRadius.full,
                 width: 36,
                 height: 36,
                 alignItems: 'center',
                 justifyContent: 'center',
-                ...shadows.md,
+                ...shadows.sm,
               }}
               activeOpacity={0.8}
             >
-              <Text style={{
-                color: colors.textLight,
-                fontWeight: typography.bold,
-                fontSize: typography.xl,
-              }}>
-                {icons.close}
-              </Text>
+              <Icon name="x" size={18} color={colors.textLight} />
             </TouchableOpacity>
           )}
         </View>

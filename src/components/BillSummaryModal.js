@@ -7,10 +7,11 @@ import {
   FlatList,
   ScrollView,
 } from 'react-native';
+import Icon from 'react-native-vector-icons/Feather';
 import { useBill } from '../context/BillContext';
 import NumericKeypadModal from './NumericKeypadModal';
 import GradientHeader from './GradientHeader';
-import { colors, typography, spacing, borderRadius, shadows, icons } from '../constants/theme';
+import { colors, typography, spacing, borderRadius, shadows } from '../constants/theme';
 
 const BillSummaryModal = ({ visible, onClose, onConfirmSale }) => {
   const { billItems, removeItem, updateItemQuantity, getTotal, clearBill } = useBill();
@@ -97,26 +98,20 @@ const BillSummaryModal = ({ visible, onClose, onConfirmSale }) => {
             fontWeight: typography.semibold,
             fontSize: typography.sm,
           }}>
-            {icons.edit} Edit
+            Edit
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => removeItem(item.id)}
           style={{
-            backgroundColor: colors.secondary,
+            backgroundColor: colors.error,
             paddingHorizontal: spacing.md,
             paddingVertical: spacing.sm,
             borderRadius: borderRadius.md,
           }}
           activeOpacity={0.8}
         >
-          <Text style={{
-            color: colors.textLight,
-            fontWeight: typography.semibold,
-            fontSize: typography.sm,
-          }}>
-            {icons.delete}
-          </Text>
+          <Icon name="trash-2" size={16} color={colors.textLight} />
         </TouchableOpacity>
       </View>
     </View>
@@ -134,18 +129,22 @@ const BillSummaryModal = ({ visible, onClose, onConfirmSale }) => {
       >
         <View style={{ flex: 1, backgroundColor: colors.bgSecondary }}>
           {/* Modern Header - Red to Blue Gradient */}
-          <GradientHeader style={{
-            paddingTop: spacing['3xl'],
-            paddingBottom: spacing.xl,
-            paddingHorizontal: spacing.lg,
-            ...shadows.xl,
-          }}>
+          <GradientHeader 
+            style={{
+              paddingTop: spacing['3xl'],
+              paddingBottom: spacing.xl,
+              paddingHorizontal: spacing.lg,
+              ...shadows.xl,
+            }}
+            imageSource={require('../../Header_bg.png')}
+            imageOpacity={1.0}
+          >
             <Text style={{
               fontSize: typography['2xl'],
-              fontWeight: typography.extrabold,
+              fontWeight: typography.bold,
               color: colors.textLight,
               textAlign: 'center',
-              letterSpacing: 0.5,
+              letterSpacing: 0.3,
             }}>
               Review Bill
             </Text>
@@ -220,7 +219,7 @@ const BillSummaryModal = ({ visible, onClose, onConfirmSale }) => {
                       onClose();
                     }}
                     style={{
-                      backgroundColor: colors.secondary,
+                      backgroundColor: colors.error,
                       borderRadius: borderRadius.lg,
                       paddingVertical: spacing.lg,
                       paddingHorizontal: spacing.md,
@@ -236,7 +235,7 @@ const BillSummaryModal = ({ visible, onClose, onConfirmSale }) => {
                       fontSize: typography.base,
                       color: colors.textLight,
                     }}>
-                      {icons.cancel} Cancel
+                      Cancel
                     </Text>
                   </TouchableOpacity>
                   <TouchableOpacity
@@ -279,7 +278,7 @@ const BillSummaryModal = ({ visible, onClose, onConfirmSale }) => {
                       fontSize: typography.base,
                       color: colors.textLight,
                     }}>
-                      {icons.check} Confirm
+                      Confirm
                     </Text>
                   </TouchableOpacity>
                 </View>

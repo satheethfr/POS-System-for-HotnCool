@@ -1,11 +1,12 @@
 import React, { useState, useCallback } from 'react';
 import { View, Text, FlatList, TextInput, TouchableOpacity, ScrollView, Alert } from 'react-native';
+import Icon from 'react-native-vector-icons/Feather';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { getItems, saveItems } from '../utils/storage';
 import { getDefaultItems } from '../utils/defaultData';
 import GradientHeader from '../components/GradientHeader';
 import GradientBackground from '../components/GradientBackground';
-import { colors, typography, spacing, borderRadius, shadows, icons } from '../constants/theme';
+import { colors, typography, spacing, borderRadius, shadows } from '../constants/theme';
 
 const ItemsScreen = ({ navigation }) => {
   const [items, setItems] = useState([]);
@@ -152,13 +153,16 @@ const ItemsScreen = ({ navigation }) => {
             borderRadius: borderRadius.full,
             marginTop: spacing.xs,
           }}>
-            <Text style={{
-              fontSize: typography.xs,
-              fontWeight: typography.bold,
-              color: colors.bestSellingText,
-            }}>
-              {icons.best} BEST SELLING
-            </Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Icon name="star" size={12} color={colors.bestSellingText} style={{ marginRight: spacing.xs / 2 }} />
+              <Text style={{
+                fontSize: typography.xs,
+                fontWeight: typography.bold,
+                color: colors.bestSellingText,
+              }}>
+                BEST SELLING
+              </Text>
+            </View>
           </View>
         )}
       </View>
@@ -180,13 +184,13 @@ const ItemsScreen = ({ navigation }) => {
             fontWeight: typography.bold,
             fontSize: typography.sm,
           }}>
-            {icons.edit} Edit
+            Edit
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => handleDeleteItem(item)}
           style={{
-            backgroundColor: colors.secondary,
+            backgroundColor: colors.error,
             paddingHorizontal: spacing.md,
             paddingVertical: spacing.md,
             borderRadius: borderRadius.md,
@@ -199,7 +203,7 @@ const ItemsScreen = ({ navigation }) => {
             fontWeight: typography.bold,
             fontSize: typography.sm,
           }}>
-            {icons.delete} Delete
+            Delete
           </Text>
         </TouchableOpacity>
       </View>
@@ -209,18 +213,22 @@ const ItemsScreen = ({ navigation }) => {
   return (
     <GradientBackground style={{ backgroundColor: colors.bgSecondary }}>
       {/* Header */}
-      <GradientHeader style={{
-        paddingTop: spacing['3xl'],
-        paddingBottom: spacing.xl,
-        paddingHorizontal: spacing.lg,
-        ...shadows.xl,
-      }}>
+      <GradientHeader 
+        style={{
+          paddingTop: spacing['3xl'],
+          paddingBottom: spacing.xl,
+          paddingHorizontal: spacing.lg,
+          ...shadows.xl,
+        }}
+        imageSource={require('../../Header_bg.png')}
+        imageOpacity={1.0}
+      >
         <Text style={{
           fontSize: typography['2xl'],
-          fontWeight: typography.extrabold,
+          fontWeight: typography.bold,
           color: colors.textLight,
           marginBottom: spacing.md,
-          letterSpacing: 0.5,
+          letterSpacing: 0.3,
         }}>
           Items
         </Text>
@@ -228,84 +236,70 @@ const ItemsScreen = ({ navigation }) => {
         {/* Search Bar */}
         <View style={{
           marginBottom: spacing.md,
+          backgroundColor: 'rgba(205, 226, 238, 0.6)', // bgSecondary with 60% opacity
+          borderRadius: borderRadius.lg,
+          ...shadows.sm,
         }}>
           <TextInput
             style={{
-              backgroundColor: colors.bgSecondary,
-              borderRadius: borderRadius.lg,
+              backgroundColor: 'transparent',
               paddingHorizontal: spacing.lg,
               paddingVertical: spacing.md,
               fontSize: typography.base,
               color: colors.textPrimary,
-              ...shadows.sm,
+              borderWidth: 0,
+              borderBottomWidth: 0,
+              textDecorationLine: 'none',
+              outlineStyle: 'none',
             }}
             placeholder="Search items..."
             placeholderTextColor={colors.textTertiary}
             value={searchQuery}
             onChangeText={handleSearchChange}
+            underlineColorAndroid="transparent"
+            selectionColor={colors.textPrimary}
+            autoCorrect={false}
+            autoCapitalize="none"
+            importantForAutofill="no"
+            textBreakStrategy="simple"
           />
         </View>
 
-        {/* Filter Buttons - Professional Segmented Control */}
+        {/* Filter Buttons - Minimal Professional Design */}
         <View style={{
-          backgroundColor: colors.bgTertiary,
-          borderRadius: borderRadius.xl,
+          backgroundColor: 'rgba(248, 249, 250, 0.6)', // bgTertiary with 60% opacity
+          borderRadius: borderRadius.lg,
           padding: spacing.xs,
           ...shadows.sm,
+          borderWidth: 1,
+          borderColor: colors.border,
         }}>
-          <View style={{ flexDirection: 'row' }}>
-            {['All', 'Hot', 'Cool', 'Ice', 'Others', 'Best Selling'].map((filter, index) => {
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+            {['All', 'Hot', 'Cool', 'Ice', 'Others', 'Best Selling'].map((filter) => {
               const isActive = activeFilter === filter;
               return (
                 <TouchableOpacity
                   key={filter}
                   onPress={() => handleFilterChange(filter)}
                   style={{
-                    flex: 1,
                     paddingVertical: spacing.sm,
-                    paddingHorizontal: spacing.xs,
-                    borderRadius: borderRadius.lg,
-                    backgroundColor: isActive ? colors.primary : 'transparent',
+                    paddingHorizontal: spacing.md,
+                    borderRadius: borderRadius.md,
+                    backgroundColor: isActive ? colors.primary : colors.bgPrimary,
                     alignItems: 'center',
                     justifyContent: 'center',
-                    marginHorizontal: spacing.xs / 2,
+                    margin: spacing.xs / 2,
+                    borderWidth: 1,
+                    borderColor: isActive ? colors.primary : colors.border,
                   }}
                   activeOpacity={0.7}
                 >
-                  {isActive && (
-                    <View style={{
-                      position: 'absolute',
-                      top: 0,
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      flexDirection: 'row',
-                      borderRadius: borderRadius.lg,
-                    }}>
-                      {/* Red half - left side */}
-                      <View style={{
-                        flex: 1,
-                        backgroundColor: colors.filterRed,
-                        borderTopLeftRadius: borderRadius.lg,
-                        borderBottomLeftRadius: borderRadius.lg,
-                      }} />
-                      {/* Blue half - right side */}
-                      <View style={{
-                        flex: 1,
-                        backgroundColor: colors.filterBlue,
-                        borderTopRightRadius: borderRadius.lg,
-                        borderBottomRightRadius: borderRadius.lg,
-                      }} />
-                    </View>
-                  )}
                   <Text style={{
-                    fontWeight: isActive ? typography.bold : typography.semibold,
-                    fontSize: typography.xs,
+                    fontWeight: isActive ? typography.bold : typography.medium,
+                    fontSize: typography.sm,
                     color: isActive ? colors.textLight : colors.textSecondary,
                     textAlign: 'center',
                     letterSpacing: 0.3,
-                    position: 'relative',
-                    zIndex: 1,
                   }}>
                     {filter}
                   </Text>

@@ -18,7 +18,7 @@ import ItemForm from '../components/ItemForm';
 import GradientHeader from '../components/GradientHeader';
 import GradientBackground from '../components/GradientBackground';
 import { getDefaultItems } from '../utils/defaultData';
-import { colors, typography, spacing, borderRadius, shadows, icons } from '../constants/theme';
+import { colors, typography, spacing, borderRadius, shadows } from '../constants/theme';
 
 // ============================================================================
 // TEST DATA GENERATORS - Comment out these functions to disable test data
@@ -392,13 +392,13 @@ const ManageItemsScreen = ({ route }) => {
               fontWeight: typography.semibold,
               fontSize: typography.sm,
             }}>
-              {icons.edit} Edit
+              Edit
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => handleDeleteItem(item)}
             style={{
-              backgroundColor: colors.secondary,
+              backgroundColor: colors.error,
               paddingHorizontal: spacing.lg,
               paddingVertical: spacing.sm,
               borderRadius: borderRadius.md,
@@ -412,7 +412,7 @@ const ManageItemsScreen = ({ route }) => {
               fontWeight: typography.semibold,
               fontSize: typography.sm,
             }}>
-              {icons.delete} Delete
+              Delete
             </Text>
           </TouchableOpacity>
         </View>
@@ -423,20 +423,24 @@ const ManageItemsScreen = ({ route }) => {
   return (
     <GradientBackground style={{ backgroundColor: colors.bgSecondary }}>
       {/* Modern Header - Red to Blue Gradient */}
-      <GradientHeader style={{
-        paddingTop: spacing['3xl'],
-        paddingBottom: spacing.xl,
-        paddingHorizontal: spacing.lg,
-        ...shadows.xl,
-      }}>
+      <GradientHeader 
+        style={{
+          paddingTop: spacing['3xl'],
+          paddingBottom: spacing.xl,
+          paddingHorizontal: spacing.lg,
+          ...shadows.xl,
+        }}
+        imageSource={require('../../Header_bg.png')}
+        imageOpacity={1.0}
+      >
         <Text style={{
           fontSize: typography['2xl'],
-          fontWeight: typography.extrabold,
+          fontWeight: typography.bold,
           color: colors.textLight,
           textAlign: 'center',
-          letterSpacing: 0.5,
+          letterSpacing: 0.3,
         }}>
-          {icons.manage} Manage Items
+          Manage Items
         </Text>
       </GradientHeader>
 
@@ -464,7 +468,7 @@ const ManageItemsScreen = ({ route }) => {
               fontSize: typography.base,
               letterSpacing: 0.3,
             }}>
-              {icons.add} Add New Item
+              Add New Item
             </Text>
           </TouchableOpacity>
 
@@ -534,7 +538,7 @@ const ManageItemsScreen = ({ route }) => {
               paddingHorizontal: spacing.lg,
               marginBottom: spacing.md,
               borderWidth: 2,
-              borderColor: colors.accent,
+              borderColor: colors.primary,
               alignItems: 'center',
               justifyContent: 'center',
               ...shadows.sm,
@@ -542,13 +546,13 @@ const ManageItemsScreen = ({ route }) => {
             activeOpacity={0.8}
           >
             <Text style={{
-              color: colors.accent,
+              color: colors.primary,
               textAlign: 'center',
               fontWeight: typography.bold,
               fontSize: typography.base,
               letterSpacing: 0.3,
             }}>
-              {icons.best} Auto-Calculate Best Sellers
+              Auto-Calculate Best Sellers
             </Text>
           </TouchableOpacity>
 
@@ -578,7 +582,7 @@ const ManageItemsScreen = ({ route }) => {
                 fontSize: typography.sm,
                 letterSpacing: 0.2,
               }}>
-                {icons.export} Export
+                Export
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
@@ -602,7 +606,7 @@ const ManageItemsScreen = ({ route }) => {
                 fontSize: typography.sm,
                 letterSpacing: 0.2,
               }}>
-                {icons.import} Import
+                Import
               </Text>
             </TouchableOpacity>
           </View>
@@ -623,7 +627,7 @@ const ManageItemsScreen = ({ route }) => {
               marginBottom: spacing.md,
               textAlign: 'center',
             }}>
-              🧪 TEST DATA GENERATORS
+              TEST DATA GENERATORS
             </Text>
             
             <TouchableOpacity

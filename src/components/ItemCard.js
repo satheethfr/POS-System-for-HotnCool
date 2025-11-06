@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, Image } from 'react-native';
-import { colors, typography, spacing, borderRadius, shadows, icons } from '../constants/theme';
+import Icon from 'react-native-vector-icons/Feather';
+import { colors, typography, spacing, borderRadius, shadows } from '../constants/theme';
 
 const ItemCard = ({ item, onPress }) => {
   const renderImage = () => {
@@ -10,7 +11,7 @@ const ItemCard = ({ item, onPress }) => {
           source={{ uri: item.imageUri }}
           style={{
             width: '100%',
-            height: 128,
+            height: 140,
             borderTopLeftRadius: borderRadius.lg,
             borderTopRightRadius: borderRadius.lg,
           }}
@@ -19,29 +20,12 @@ const ItemCard = ({ item, onPress }) => {
       );
     } else {
       const initial = item.name.charAt(0).toUpperCase();
-      let bgColor = colors.coolBg;
-      let accentColor = colors.coolAccent;
-      let categoryIcon = icons.cool;
-      
-      if (item.category === 'Hot') {
-        bgColor = colors.hotBg;
-        accentColor = colors.hotAccent;
-        categoryIcon = icons.hot;
-      } else if (item.category === 'Ice') {
-        bgColor = colors.iceBg;
-        accentColor = colors.iceAccent;
-        categoryIcon = icons.ice;
-      } else if (item.category === 'Others') {
-        bgColor = colors.othersBg;
-        accentColor = colors.othersAccent;
-        categoryIcon = icons.others;
-      }
-      
+      // Use subtle background color for all categories
       return (
         <View style={{
-          backgroundColor: bgColor,
+          backgroundColor: colors.bgSecondary, // Very Light Blue
           width: '100%',
-          height: 128,
+          height: 140,
           borderTopLeftRadius: borderRadius.lg,
           borderTopRightRadius: borderRadius.lg,
           alignItems: 'center',
@@ -49,10 +33,11 @@ const ItemCard = ({ item, onPress }) => {
         }}>
           <Text style={{
             fontSize: typography['4xl'],
-            fontWeight: typography.extrabold,
-            color: accentColor,
+            fontWeight: typography.bold,
+            color: colors.primary,
+            letterSpacing: typography.letterSpacing.tight,
           }}>
-            {categoryIcon} {initial}
+            {initial}
           </Text>
         </View>
       );
@@ -63,15 +48,15 @@ const ItemCard = ({ item, onPress }) => {
     <TouchableOpacity
       onPress={onPress}
       style={{
-        backgroundColor: colors.bgSecondary,
-        borderRadius: borderRadius.xl,
-        ...shadows.lg,
+        backgroundColor: colors.bgPrimary,
+        borderRadius: borderRadius.lg,
+        ...shadows.sm,
         marginBottom: spacing.lg,
         overflow: 'hidden',
         flex: 1,
         marginHorizontal: spacing.sm,
         borderWidth: 1,
-        borderColor: colors.borderLight,
+        borderColor: colors.border,
       }}
       activeOpacity={0.8}
     >
@@ -86,17 +71,17 @@ const ItemCard = ({ item, onPress }) => {
             paddingHorizontal: spacing.md,
             paddingVertical: spacing.sm,
             borderRadius: borderRadius.full,
-            ...shadows.md,
-            borderWidth: 2,
-            borderColor: colors.bestSellingLight,
+            ...shadows.sm,
+            borderWidth: 1,
+            borderColor: colors.border,
           }}>
             <Text style={{
-              fontSize: typography.sm,
-              fontWeight: typography.black,
+              fontSize: typography.xs,
+              fontWeight: typography.semibold,
               color: colors.bestSellingText,
               letterSpacing: typography.letterSpacing.wide,
             }}>
-              ⭐ BEST
+              BEST
             </Text>
           </View>
         )}
@@ -104,7 +89,7 @@ const ItemCard = ({ item, onPress }) => {
       <View style={{ padding: spacing.lg }}>
         <Text style={{
           fontSize: typography.lg,
-          fontWeight: typography.extrabold,
+          fontWeight: typography.semibold,
           marginBottom: spacing.sm,
           color: colors.textPrimary,
           letterSpacing: typography.letterSpacing.tight,
@@ -113,7 +98,7 @@ const ItemCard = ({ item, onPress }) => {
         </Text>
         <Text style={{
           fontSize: typography.xl,
-          fontWeight: typography.black,
+          fontWeight: typography.bold,
           color: colors.primary,
           letterSpacing: typography.letterSpacing.normal,
         }}>

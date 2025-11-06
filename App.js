@@ -53,9 +53,9 @@ class ErrorBoundary extends React.Component {
         }}>
           <Text style={{
             fontSize: typography.xl,
-            fontWeight: typography.extrabold,
+            fontWeight: typography.bold,
             marginBottom: spacing.md,
-            color: colors.secondary,
+            color: colors.error,
           }}>
             Error: {this.state.error?.message || 'Unknown error'}
           </Text>

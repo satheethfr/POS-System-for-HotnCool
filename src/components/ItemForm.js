@@ -13,7 +13,7 @@ import { Picker } from '@react-native-picker/picker';
 import ImagePickerComponent from './ImagePickerComponent';
 import GradientHeader from './GradientHeader';
 import { v4 as uuidv4 } from '../utils/uuid';
-import { colors, typography, spacing, borderRadius, shadows, icons } from '../constants/theme';
+import { colors, typography, spacing, borderRadius, shadows } from '../constants/theme';
 
 const ItemForm = ({ visible, onClose, item, onSave }) => {
   const [name, setName] = useState('');
@@ -82,20 +82,24 @@ const ItemForm = ({ visible, onClose, item, onSave }) => {
     >
       <View style={{ flex: 1, backgroundColor: colors.bgSecondary }}>
         {/* Modern Header - Red to Blue Gradient */}
-        <GradientHeader style={{
-          paddingTop: spacing['3xl'],
-          paddingBottom: spacing.xl,
-          paddingHorizontal: spacing.lg,
-          ...shadows.xl,
-        }}>
+        <GradientHeader 
+          style={{
+            paddingTop: spacing['3xl'],
+            paddingBottom: spacing.xl,
+            paddingHorizontal: spacing.lg,
+            ...shadows.xl,
+          }}
+          imageSource={require('../../Header_bg.png')}
+          imageOpacity={1.0}
+        >
           <Text style={{
             fontSize: typography['2xl'],
-            fontWeight: typography.extrabold,
+            fontWeight: typography.bold,
             color: colors.textLight,
             textAlign: 'center',
-            letterSpacing: 0.5,
+            letterSpacing: 0.3,
           }}>
-            {item ? `${icons.edit} Edit Item` : `${icons.add} Add New Item`}
+            {item ? 'Edit Item' : 'Add New Item'}
           </Text>
         </GradientHeader>
 
@@ -178,10 +182,10 @@ const ItemForm = ({ visible, onClose, item, onSave }) => {
                 onValueChange={setCategory}
                 style={{ height: 50 }}
               >
-                <Picker.Item label={`${icons.hot} Hot`} value="Hot" />
-                <Picker.Item label={`${icons.cool} Cool`} value="Cool" />
-                <Picker.Item label={`${icons.ice} Ice`} value="Ice" />
-                <Picker.Item label={`${icons.others} Others`} value="Others" />
+                <Picker.Item label="Hot" value="Hot" />
+                <Picker.Item label="Cool" value="Cool" />
+                <Picker.Item label="Ice" value="Ice" />
+                <Picker.Item label="Others" value="Others" />
               </Picker>
             </View>
           </View>
@@ -207,13 +211,13 @@ const ItemForm = ({ visible, onClose, item, onSave }) => {
               fontWeight: typography.semibold,
               color: colors.textPrimary,
             }}>
-              {icons.best} Mark as Best Selling
+              Mark as Best Selling
             </Text>
             <Switch
               value={isBestSelling}
               onValueChange={setIsBestSelling}
-              trackColor={{ false: colors.border, true: colors.primaryLight }}
-              thumbColor={isBestSelling ? colors.accent : colors.bgTertiary}
+              trackColor={{ false: colors.border, true: colors.primary }}
+              thumbColor={isBestSelling ? colors.bgPrimary : colors.bgTertiary}
             />
           </View>
 
@@ -238,7 +242,7 @@ const ItemForm = ({ visible, onClose, item, onSave }) => {
                 fontSize: typography.base,
                 color: colors.textPrimary,
               }}>
-                {icons.cancel} Cancel
+                Cancel
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
@@ -260,7 +264,7 @@ const ItemForm = ({ visible, onClose, item, onSave }) => {
                 fontSize: typography.base,
                 color: colors.textLight,
               }}>
-                {icons.save} Save
+                Save
               </Text>
             </TouchableOpacity>
           </View>

@@ -216,20 +216,24 @@ const StocksScreen = ({ navigation }) => {
   return (
     <GradientBackground style={{ backgroundColor: colors.bgSecondary }}>
       {/* Modern Header - Red to Blue Gradient */}
-      <GradientHeader style={{
-        paddingTop: spacing['3xl'],
-        paddingBottom: spacing.xl,
-        paddingHorizontal: spacing.lg,
-        ...shadows.xl,
-      }}>
+      <GradientHeader 
+        style={{
+          paddingTop: spacing['3xl'],
+          paddingBottom: spacing.xl,
+          paddingHorizontal: spacing.lg,
+          ...shadows.xl,
+        }}
+        imageSource={require('../../Header_bg.png')}
+        imageOpacity={1.0}
+      >
         <Text style={{
           fontSize: typography['2xl'],
-          fontWeight: typography.extrabold,
+          fontWeight: typography.bold,
           color: colors.textLight,
           textAlign: 'center',
-          letterSpacing: 0.5,
+          letterSpacing: 0.3,
         }}>
-          📦 Stock Management
+          Stock Management
         </Text>
       </GradientHeader>
 

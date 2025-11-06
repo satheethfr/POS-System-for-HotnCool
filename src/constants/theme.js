@@ -1,131 +1,108 @@
-// Vibrant Modern Color Theme with Gradients
+// Professional Minimal Color Theme - Navy to Light Blue Palette
 export const colors = {
-  // Primary Colors - Vibrant Blue-Purple Gradient
-  primary: '#6366F1', // Vibrant Indigo
-  primaryLight: '#8B5CF6', // Bright Purple
-  primaryDark: '#4F46E5', // Deep Indigo
-  primaryGradient: ['#6366F1', '#8B5CF6', '#A855F7'], // Indigo to Purple gradient
+  // Primary Colors - Navy to Light Blue
+  primary: '#0078c1', // Medium Blue
+  primaryLight: '#004887', // Deep Blue
+  primaryDark: '#002d54', // Navy
+  primaryGradient: ['#002d54', '#004887', '#0078c1'], // Navy to Blue gradient
   
-  // Secondary Colors - Vibrant Red-Pink Gradient
-  secondary: '#EC4899', // Vibrant Pink
-  secondaryLight: '#F472B6', // Bright Pink
-  secondaryDark: '#DB2777', // Deep Pink
-  secondaryGradient: ['#EC4899', '#F472B6', '#FB7185'], // Pink gradient
+  // Accent Colors - Light Blue variations
+  accent: '#a8daf9', // Light Blue
+  accentLight: '#cde2ee', // Very Light Blue
+  accentDark: '#0078c1', // Medium Blue
   
-  // Accent Colors - Vibrant Orange-Yellow
-  accent: '#F59E0B', // Amber
-  accentLight: '#FBBF24', // Bright Amber
-  accentGradient: ['#F59E0B', '#FBBF24', '#FCD34D'], // Amber gradient
+  // Background Colors - Clean whites and light blues
+  bgPrimary: '#FFFFFF', // Pure white
+  bgSecondary: '#cde2ee', // Very Light Blue
+  bgTertiary: '#F8F9FA', // Off-white gray
+  bgGradient: ['#FFFFFF', '#cde2ee'], // White to light blue
   
-  // Background Colors - Soft Gradient Backgrounds
-  bgPrimary: '#FAFAFA', // Off-white
-  bgSecondary: '#FFFFFF', // Pure white
-  bgTertiary: '#F8F9FA', // Light gray
-  bgGradient: ['#F8F9FA', '#FFFFFF', '#FAFAFA'], // Subtle gradient
-  
-  // Text Colors
-  textPrimary: '#0F172A', // Deep slate
-  textSecondary: '#475569', // Medium slate
-  textTertiary: '#64748B', // Light slate
+  // Text Colors - Professional grays
+  textPrimary: '#002d54', // Navy (dark text)
+  textSecondary: '#475569', // Medium gray
+  textTertiary: '#94a3b8', // Light gray
   textLight: '#FFFFFF', // White
   
-  // Status Colors - Vibrant
-  success: '#10B981', // Emerald
+  // Status Colors - Subtle professional colors
+  success: '#10B981', // Emerald (kept for consistency)
   successLight: '#34D399',
-  successGradient: ['#10B981', '#34D399'],
-  warning: '#F59E0B', // Amber
-  warningGradient: ['#F59E0B', '#FBBF24'],
-  error: '#EF4444', // Red
-  errorGradient: ['#EF4444', '#F87171'],
-  info: '#3B82F6', // Blue
-  infoGradient: ['#3B82F6', '#60A5FA'],
+  warning: '#F59E0B', // Amber (kept for consistency)
+  error: '#EF4444', // Red (kept for consistency)
+  info: '#0078c1', // Medium Blue
   
   // Border Colors
-  border: '#E2E8F0', // Light slate
-  borderLight: '#F1F5F9', // Very light slate
+  border: '#E2E8F0', // Light gray
+  borderLight: '#F1F5F9', // Very light gray
   
-  // Category Colors - Vibrant
-  hotBg: '#FEE2E2', // Light red
-  hotAccent: '#EF4444', // Bright red
-  hotGradient: ['#FEE2E2', '#FECACA', '#FCA5A5'], // Red gradient
-  coolBg: '#DBEAFE', // Light blue
-  coolAccent: '#3B82F6', // Bright blue
-  coolGradient: ['#DBEAFE', '#BFDBFE', '#93C5FD'], // Blue gradient
-  iceBg: '#E0F2FE', // Light cyan
-  iceAccent: '#06B6D4', // Bright cyan
-  iceGradient: ['#E0F2FE', '#BAE6FD', '#7DD3FC'], // Cyan gradient
-  othersBg: '#F3E8FF', // Light purple
-  othersAccent: '#A855F7', // Bright purple
-  othersGradient: ['#F3E8FF', '#E9D5FF', '#D8B4FE'], // Purple gradient
+  // Category Colors - Subtle variations of the palette
+  hotBg: '#cde2ee', // Very Light Blue
+  hotAccent: '#004887', // Deep Blue
+  coolBg: '#cde2ee', // Very Light Blue
+  coolAccent: '#0078c1', // Medium Blue
+  iceBg: '#cde2ee', // Very Light Blue
+  iceAccent: '#0078c1', // Medium Blue
+  othersBg: '#cde2ee', // Very Light Blue
+  othersAccent: '#004887', // Deep Blue
   
-  // Best Selling Badge - Vibrant Gold
-  bestSelling: '#FCD34D', // Bright yellow
-  bestSellingLight: '#FDE047',
-  bestSellingText: '#78350F', // Dark brown
-  bestSellingGradient: ['#FCD34D', '#FDE047', '#FEF08A'], // Gold gradient
+  // Best Selling Badge - Subtle accent
+  bestSelling: '#a8daf9', // Light Blue
+  bestSellingLight: '#cde2ee', // Very Light Blue
+  bestSellingText: '#002d54', // Navy
   
-  // Header - Red to Blue Gradient
-  headerRed: '#EF4444', // Vibrant Red (left side)
-  headerRedLight: '#F87171', // Lighter Red
-  headerBlue: '#3B82F6', // Bright Sky Blue (right side)
-  headerBlueLight: '#60A5FA', // Lighter Blue
-  headerGradient: ['#EF4444', '#F87171', '#60A5FA', '#3B82F6'], // Red to Blue gradient
+  // Header - Solid Navy
+  header: '#002d54', // Navy
+  headerLight: '#004887', // Deep Blue
   
-  // Filter Selection - 50/50 Red-Blue Mix
-  filterRed: '#7F1514', // Deep Red
-  filterBlue: '#001D4A', // Deep Blue
-  filterMixed: '#40192F', // 50/50 mix of red and blue (RGB average)
+  // Filter Selection - Subtle Navy
+  filterActive: '#0078c1', // Medium Blue
+  filterInactive: '#E2E8F0', // Light gray
 };
 
-// Typography - Bold and Modern
+// Typography - Clean and Professional
 export const typography = {
-  // Font Sizes - Enhanced for better hierarchy
-  xs: 11,
-  sm: 13,
+  // Font Sizes
+  xs: 12,
+  sm: 14,
   base: 16,
   lg: 18,
-  xl: 22,
-  '2xl': 26,
-  '3xl': 32,
-  '4xl': 40,
-  '5xl': 48,
+  xl: 20,
+  '2xl': 24,
+  '3xl': 28,
+  '4xl': 32,
   
-  // Font Weights - Bold emphasis
+  // Font Weights - Simplified
   normal: '400',
   medium: '500',
   semibold: '600',
   bold: '700',
-  extrabold: '800',
-  black: '900',
   
-  // Line Heights
+  // Line Heights - Improved readability
   lineHeight: {
-    tight: 1.2,
+    tight: 1.3,
     normal: 1.5,
-    relaxed: 1.75,
+    relaxed: 1.7,
   },
   
-  // Letter Spacing for modern look
+  // Letter Spacing - Subtle
   letterSpacing: {
-    tight: -0.5,
+    tight: -0.3,
     normal: 0,
     wide: 0.5,
-    wider: 1,
   },
 };
 
-// Spacing
+// Spacing - Generous for breathing room
 export const spacing = {
-  xs: 4,
-  sm: 8,
-  md: 12,
-  lg: 16,
-  xl: 20,
-  '2xl': 24,
-  '3xl': 32,
+  xs: 6,
+  sm: 12,
+  md: 16,
+  lg: 24,
+  xl: 32,
+  '2xl': 40,
+  '3xl': 48,
 };
 
-// Border Radius
+// Border Radius - Clean and modern
 export const borderRadius = {
   sm: 6,
   md: 8,
@@ -134,82 +111,61 @@ export const borderRadius = {
   full: 9999,
 };
 
-// Shadows - Enhanced with color and depth
+// Shadows - Subtle and professional
 export const shadows = {
   sm: {
-    shadowColor: '#6366F1',
+    shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
+    shadowOpacity: 0.05,
     shadowRadius: 2,
-    elevation: 2,
+    elevation: 1,
   },
   md: {
-    shadowColor: '#6366F1',
+    shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.15,
-    shadowRadius: 6,
-    elevation: 4,
+    shadowOpacity: 0.08,
+    shadowRadius: 4,
+    elevation: 2,
   },
   lg: {
-    shadowColor: '#8B5CF6',
+    shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 12,
-    elevation: 6,
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 4,
   },
   xl: {
-    shadowColor: '#A855F7',
+    shadowColor: '#000',
     shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.25,
-    shadowRadius: 20,
-    elevation: 10,
-  },
-  // Colored shadows for different elements
-  primary: {
-    shadowColor: '#6366F1',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 5,
-  },
-  secondary: {
-    shadowColor: '#EC4899',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 5,
-  },
-  accent: {
-    shadowColor: '#F59E0B',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 5,
+    shadowOpacity: 0.12,
+    shadowRadius: 16,
+    elevation: 6,
   },
 };
 
-// Icons (Unicode Symbols)
+// Icon Names for react-native-vector-icons (Feather icons)
 export const icons = {
-  pos: '💳',
-  history: '📊',
-  manage: '⚙️',
-  hot: '🔥',
-  cool: '🧊',
-  ice: '❄️',
-  others: '📦',
-  best: '⭐',
-  add: '➕',
-  edit: '✏️',
-  delete: '🗑️',
-  cancel: '✕',
-  save: '💾',
-  export: '📤',
-  import: '📥',
-  check: '✓',
-  close: '✕',
-  back: '←',
-  forward: '→',
-  up: '↑',
-  down: '↓',
+  pos: 'shopping-cart',
+  history: 'bar-chart-2',
+  manage: 'settings',
+  hot: 'flame',
+  cool: 'droplet',
+  ice: 'cloud',
+  others: 'package',
+  best: 'star',
+  add: 'plus',
+  edit: 'edit-2',
+  delete: 'trash-2',
+  cancel: 'x',
+  save: 'save',
+  export: 'upload',
+  import: 'download',
+  check: 'check',
+  close: 'x',
+  back: 'chevron-left',
+  forward: 'chevron-right',
+  up: 'chevron-up',
+  down: 'chevron-down',
+  search: 'search',
+  filter: 'filter',
 };
-

@@ -90,19 +90,23 @@ const StockPaymentModal = ({ visible, onClose, stock, onSave }) => {
           ...shadows.xl,
         }}>
           {/* Modern Header - Red to Blue Gradient */}
-          <GradientHeader style={{
-            paddingTop: spacing.xl,
-            paddingBottom: spacing.lg,
-            paddingHorizontal: spacing.lg,
-            borderTopLeftRadius: borderRadius.xl,
-            borderTopRightRadius: borderRadius.xl,
-          }}>
+          <GradientHeader 
+            style={{
+              paddingTop: spacing.xl,
+              paddingBottom: spacing.lg,
+              paddingHorizontal: spacing.lg,
+              borderTopLeftRadius: borderRadius.xl,
+              borderTopRightRadius: borderRadius.xl,
+            }}
+            imageSource={require('../../Header_bg.png')}
+            imageOpacity={1.0}
+          >
             <Text style={{
               fontSize: typography.xl,
-              fontWeight: typography.extrabold,
+              fontWeight: typography.bold,
               color: colors.textLight,
               textAlign: 'center',
-              letterSpacing: 0.5,
+              letterSpacing: 0.3,
             }}>
               Record Stock Payment
             </Text>

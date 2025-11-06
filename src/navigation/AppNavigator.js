@@ -28,7 +28,7 @@ const HistoryStackNavigator = () => {
         options={{
           title: 'Bill Details',
           headerStyle: {
-            backgroundColor: colors.headerRed,
+            backgroundColor: colors.primaryDark,
             elevation: 0,
             shadowOpacity: 0,
           },

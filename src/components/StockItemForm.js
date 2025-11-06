@@ -11,7 +11,7 @@ import {
 import { Picker } from '@react-native-picker/picker';
 import GradientHeader from './GradientHeader';
 import { v4 as uuidv4 } from '../utils/uuid';
-import { colors, typography, spacing, borderRadius, shadows, icons } from '../constants/theme';
+import { colors, typography, spacing, borderRadius, shadows } from '../constants/theme';
 
 const StockItemForm = ({ visible, onClose, stock, onSave }) => {
   const [name, setName] = useState('');
@@ -66,20 +66,24 @@ const StockItemForm = ({ visible, onClose, stock, onSave }) => {
     >
       <View style={{ flex: 1, backgroundColor: colors.bgSecondary }}>
         {/* Modern Header - Red to Blue Gradient */}
-        <GradientHeader style={{
-          paddingTop: spacing['3xl'],
-          paddingBottom: spacing.xl,
-          paddingHorizontal: spacing.lg,
-          ...shadows.xl,
-        }}>
+        <GradientHeader 
+          style={{
+            paddingTop: spacing['3xl'],
+            paddingBottom: spacing.xl,
+            paddingHorizontal: spacing.lg,
+            ...shadows.xl,
+          }}
+          imageSource={require('../../Header_bg.png')}
+          imageOpacity={1.0}
+        >
           <Text style={{
             fontSize: typography['2xl'],
-            fontWeight: typography.extrabold,
+            fontWeight: typography.bold,
             color: colors.textLight,
             textAlign: 'center',
-            letterSpacing: 0.5,
+            letterSpacing: 0.3,
           }}>
-            {stock ? `${icons.edit} Edit Stock` : `${icons.add} Add Stock Item`}
+            {stock ? 'Edit Stock' : 'Add Stock Item'}
           </Text>
         </GradientHeader>
 
@@ -203,7 +207,7 @@ const StockItemForm = ({ visible, onClose, stock, onSave }) => {
                 fontSize: typography.base,
                 color: colors.textPrimary,
               }}>
-                {icons.cancel} Cancel
+                Cancel
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
@@ -225,7 +229,7 @@ const StockItemForm = ({ visible, onClose, stock, onSave }) => {
                 fontSize: typography.base,
                 color: colors.textLight,
               }}>
-                {icons.save} Save
+                Save
               </Text>
             </TouchableOpacity>
           </View>

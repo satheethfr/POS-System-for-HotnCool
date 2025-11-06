@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, FlatList, TouchableOpacity, Image } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useBill } from '../context/BillContext';
 import { getItems } from '../utils/storage';
@@ -7,9 +7,10 @@ import { addBillToHistory } from '../utils/storage';
 import { v4 as uuidv4 } from '../utils/uuid';
 import NumericKeypadModal from '../components/NumericKeypadModal';
 import BillSummaryModal from '../components/BillSummaryModal';
+import ItemCard from '../components/ItemCard';
 import GradientHeader from '../components/GradientHeader';
 import GradientBackground from '../components/GradientBackground';
-import { colors, typography, spacing, borderRadius, shadows, icons } from '../constants/theme';
+import { colors, typography, spacing, borderRadius, shadows } from '../constants/theme';
 
 const POSScreen = () => {
   const [items, setItems] = useState([]);
@@ -99,120 +100,7 @@ const POSScreen = () => {
   };
 
   const renderItem = ({ item }) => {
-    const renderImage = () => {
-      if (item.imageUri && item.imageUri !== 'placeholder') {
-        return (
-          <Image
-            source={{ uri: item.imageUri }}
-            style={{
-              width: '100%',
-              height: 140,
-              borderTopLeftRadius: borderRadius.lg,
-              borderTopRightRadius: borderRadius.lg,
-            }}
-            resizeMode="cover"
-          />
-        );
-      } else {
-        const initial = item.name.charAt(0).toUpperCase();
-        let bgColor = colors.coolBg;
-        let accentColor = colors.coolAccent;
-        if (item.category === 'Hot') {
-          bgColor = colors.hotBg;
-          accentColor = colors.hotAccent;
-        } else if (item.category === 'Ice') {
-          bgColor = colors.iceBg;
-          accentColor = colors.iceAccent;
-        } else if (item.category === 'Others') {
-          bgColor = colors.othersBg;
-          accentColor = colors.othersAccent;
-        }
-        
-        return (
-          <View style={{
-            width: '100%',
-            height: 140,
-            backgroundColor: bgColor,
-            alignItems: 'center',
-            justifyContent: 'center',
-            borderTopLeftRadius: borderRadius.lg,
-            borderTopRightRadius: borderRadius.lg,
-          }}>
-            <Text style={{
-              fontSize: typography['4xl'],
-              fontWeight: typography.extrabold,
-              color: accentColor,
-            }}>
-              {initial}
-            </Text>
-          </View>
-        );
-      }
-    };
-
-    return (
-      <TouchableOpacity
-        onPress={() => handleItemPress(item)}
-        style={{
-          backgroundColor: colors.bgSecondary,
-          borderRadius: borderRadius.xl,
-          marginBottom: spacing.lg,
-          marginHorizontal: spacing.sm,
-          flex: 1,
-          overflow: 'hidden',
-          ...shadows.lg,
-          borderWidth: 1,
-          borderColor: colors.borderLight,
-        }}
-        activeOpacity={0.8}
-      >
-        <View style={{ position: 'relative' }}>
-          {renderImage()}
-          {item.isBestSelling && (
-            <View style={{
-              position: 'absolute',
-              top: spacing.md,
-              right: spacing.md,
-              backgroundColor: colors.bestSelling,
-              paddingHorizontal: spacing.md,
-              paddingVertical: spacing.sm,
-              borderRadius: borderRadius.full,
-              ...shadows.md,
-              borderWidth: 2,
-              borderColor: colors.bestSellingLight,
-            }}>
-              <Text style={{
-                fontSize: typography.sm,
-                fontWeight: typography.black,
-                color: colors.bestSellingText,
-                letterSpacing: typography.letterSpacing.wide,
-              }}>
-                ⭐ BEST
-              </Text>
-            </View>
-          )}
-        </View>
-        <View style={{ padding: spacing.lg }}>
-          <Text style={{
-            fontSize: typography.lg,
-            fontWeight: typography.extrabold,
-            marginBottom: spacing.sm,
-            color: colors.textPrimary,
-            letterSpacing: typography.letterSpacing.tight,
-          }} numberOfLines={1}>
-            {item.name}
-          </Text>
-          <Text style={{
-            fontSize: typography.xl,
-            fontWeight: typography.black,
-            color: colors.primary,
-            letterSpacing: typography.letterSpacing.normal,
-          }}>
-            Rs. {item.price.toFixed(2)}
-          </Text>
-        </View>
-      </TouchableOpacity>
-    );
+    return <ItemCard item={item} onPress={() => handleItemPress(item)} />;
   };
 
   const total = getTotal();
@@ -220,81 +108,60 @@ const POSScreen = () => {
   return (
     <GradientBackground style={{ backgroundColor: colors.bgSecondary }}>
       {/* Modern Header - Red to Blue Gradient */}
-      <GradientHeader style={{
-        paddingTop: spacing['3xl'],
-        paddingBottom: spacing.xl,
-        paddingHorizontal: spacing.lg,
-        ...shadows.xl,
-      }}>
+      <GradientHeader 
+        style={{
+          paddingTop: spacing['3xl'],
+          paddingBottom: spacing.xl,
+          paddingHorizontal: spacing.lg,
+          ...shadows.xl,
+        }}
+        imageSource={require('../../Header_bg.png')}
+        imageOpacity={1.0}
+      >
         <Text style={{
           fontSize: typography['2xl'],
-          fontWeight: typography.extrabold,
+          fontWeight: typography.bold,
           color: colors.textLight,
           marginBottom: spacing.md,
-          letterSpacing: 0.5,
+          letterSpacing: 0.3,
         }}>
           Point of Sale
         </Text>
-        {/* Filter Buttons - Professional Segmented Control */}
+        {/* Filter Buttons - Minimal Professional Design */}
         <View style={{
-          backgroundColor: colors.bgTertiary,
-          borderRadius: borderRadius.xl,
+          backgroundColor: 'rgba(248, 249, 250, 0.6)', // bgTertiary with 60% opacity
+          borderRadius: borderRadius.lg,
           padding: spacing.xs,
           ...shadows.sm,
+          borderWidth: 1,
+          borderColor: colors.border,
         }}>
-          <View style={{ flexDirection: 'row' }}>
-            {['All', 'Hot', 'Cool', 'Ice', 'Others', 'Best Selling'].map((filter, index) => {
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+            {['All', 'Hot', 'Cool', 'Ice', 'Others', 'Best Selling'].map((filter) => {
               const isActive = activeFilter === filter;
               return (
                 <TouchableOpacity
                   key={filter}
                   onPress={() => setActiveFilter(filter)}
                   style={{
-                    flex: 1,
                     paddingVertical: spacing.sm,
-                    paddingHorizontal: spacing.xs,
-                    borderRadius: borderRadius.lg,
-                    backgroundColor: isActive ? colors.primary : 'transparent',
+                    paddingHorizontal: spacing.md,
+                    borderRadius: borderRadius.md,
+                    backgroundColor: isActive ? colors.primary : colors.bgPrimary,
                     alignItems: 'center',
                     justifyContent: 'center',
-                    marginHorizontal: spacing.xs / 2,
+                    margin: spacing.xs / 2,
+                    borderWidth: 1,
+                    borderColor: isActive ? colors.primary : colors.border,
                   }}
                   activeOpacity={0.7}
                 >
-                  {isActive && (
-                    <View style={{
-                      position: 'absolute',
-                      top: 0,
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      flexDirection: 'row',
-                      borderRadius: borderRadius.lg,
-                    }}>
-                      {/* Red half - left side */}
-                      <View style={{
-                        flex: 1,
-                        backgroundColor: colors.filterRed,
-                        borderTopLeftRadius: borderRadius.lg,
-                        borderBottomLeftRadius: borderRadius.lg,
-                      }} />
-                      {/* Blue half - right side */}
-                      <View style={{
-                        flex: 1,
-                        backgroundColor: colors.filterBlue,
-                        borderTopRightRadius: borderRadius.lg,
-                        borderBottomRightRadius: borderRadius.lg,
-                      }} />
-                    </View>
-                  )}
                   <Text style={{
-                    fontWeight: isActive ? typography.bold : typography.semibold,
-                    fontSize: typography.xs,
+                    fontWeight: isActive ? typography.bold : typography.medium,
+                    fontSize: typography.sm,
                     color: isActive ? colors.textLight : colors.textSecondary,
                     textAlign: 'center',
                     letterSpacing: 0.3,
-                    position: 'relative',
-                    zIndex: 1,
                   }}>
                     {filter}
                   </Text>
@@ -339,24 +206,25 @@ const POSScreen = () => {
           <TouchableOpacity
             onPress={() => clearBill()}
             style={{
-              backgroundColor: colors.secondary,
+              backgroundColor: colors.bgTertiary,
               flex: 1,
               paddingVertical: spacing.lg,
               paddingHorizontal: spacing.md,
-              borderRadius: borderRadius.xl,
+              borderRadius: borderRadius.lg,
               marginRight: spacing.md,
               alignItems: 'center',
               justifyContent: 'center',
-              ...shadows.secondary,
+              borderWidth: 1,
+              borderColor: colors.border,
+              ...shadows.sm,
             }}
             activeOpacity={0.85}
           >
             <Text style={{
-              color: colors.textLight,
+              color: colors.textPrimary,
               textAlign: 'center',
-              fontWeight: typography.extrabold,
-              fontSize: typography.lg,
-              letterSpacing: typography.letterSpacing.wide,
+              fontWeight: typography.bold,
+              fontSize: typography.base,
             }}>
               Cancel
             </Text>
@@ -368,8 +236,8 @@ const POSScreen = () => {
               flex: 2,
               paddingVertical: spacing.lg,
               paddingHorizontal: spacing.md,
-              borderRadius: borderRadius.xl,
-              ...shadows.primary,
+              borderRadius: borderRadius.lg,
+              ...shadows.md,
               alignItems: 'center',
               justifyContent: 'center',
             }}
@@ -379,7 +247,7 @@ const POSScreen = () => {
               color: colors.textLight,
               textAlign: 'center',
               fontWeight: typography.bold,
-              fontSize: typography.lg,
+              fontSize: typography.base,
             }}>
               Review Bill • Rs. {total.toFixed(2)}
             </Text>
