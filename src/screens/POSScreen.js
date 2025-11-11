@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { View, Text, FlatList, TouchableOpacity } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, useRoute, useNavigation } from '@react-navigation/native';
 import { useBill } from '../context/BillContext';
 import { getItems } from '../utils/storage';
 import { addBillToHistory } from '../utils/storage';
@@ -20,20 +20,31 @@ const POSScreen = () => {
   const [selectedItem, setSelectedItem] = useState(null);
   const [billSummaryVisible, setBillSummaryVisible] = useState(false);
 
+  const route = useRoute();
+  const navigation = useNavigation();
   const { addItem, billItems, clearBill, getTotal } = useBill();
 
   useFocusEffect(
     useCallback(() => {
+      navigation.setParams({ hideTabBar: false });
       console.log('POSScreen focused - reloading items...');
       loadItems();
-    }, [])
+      return () => navigation.setParams({ hideTabBar: false });
+    }, [navigation, loadItems])
   );
 
   useEffect(() => {
     filterItems();
   }, [items, activeFilter]);
 
-  const loadItems = async () => {
+  useEffect(() => {
+    if (route.params?.reviewBillKey) {
+      handleReviewBill();
+      navigation.setParams({ reviewBillKey: undefined });
+    }
+  }, [route.params?.reviewBillKey, navigation]);
+
+  const loadItems = useCallback(async () => {
     try {
       console.log('Loading items...');
       const loadedItems = await getItems();
@@ -43,7 +54,7 @@ const POSScreen = () => {
       console.error('Error loading items:', error);
       setItems([]);
     }
-  };
+  }, []);
 
   const filterItems = () => {
     let filtered = [...items];
@@ -63,10 +74,17 @@ const POSScreen = () => {
     setFilteredItems(filtered);
   };
 
-  const handleItemPress = (item) => {
+  const handleItemPress = useCallback((item) => {
     setSelectedItem(item);
     setKeypadVisible(true);
-  };
+    navigation.setParams({ hideTabBar: true });
+  }, [navigation]);
+
+  const handleKeypadClose = useCallback(() => {
+    setKeypadVisible(false);
+    setSelectedItem(null);
+    navigation.setParams({ hideTabBar: false });
+  }, [navigation]);
 
   const handleQuantityConfirm = (quantity) => {
     if (selectedItem && quantity > 0) {
@@ -196,71 +214,9 @@ const POSScreen = () => {
         }
       />
 
-      {billItems.length > 0 && (
-        <View style={{
-          flexDirection: 'row',
-          marginHorizontal: spacing.lg,
-          marginBottom: spacing.xl + 60,
-          ...shadows.xl,
-        }}>
-          <TouchableOpacity
-            onPress={() => clearBill()}
-            style={{
-              backgroundColor: colors.bgTertiary,
-              flex: 1,
-              paddingVertical: spacing.lg,
-              paddingHorizontal: spacing.md,
-              borderRadius: borderRadius.lg,
-              marginRight: spacing.md,
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderWidth: 1,
-              borderColor: colors.border,
-              ...shadows.sm,
-            }}
-            activeOpacity={0.85}
-          >
-            <Text style={{
-              color: colors.textPrimary,
-              textAlign: 'center',
-              fontWeight: typography.bold,
-              fontSize: typography.base,
-            }}>
-              Cancel
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={handleReviewBill}
-            style={{
-              backgroundColor: colors.primary,
-              flex: 2,
-              paddingVertical: spacing.lg,
-              paddingHorizontal: spacing.md,
-              borderRadius: borderRadius.lg,
-              ...shadows.md,
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-            activeOpacity={0.85}
-          >
-            <Text style={{
-              color: colors.textLight,
-              textAlign: 'center',
-              fontWeight: typography.bold,
-              fontSize: typography.base,
-            }}>
-              Review Bill • Rs. {total.toFixed(2)}
-            </Text>
-          </TouchableOpacity>
-        </View>
-      )}
-
       <NumericKeypadModal
         visible={keypadVisible}
-        onClose={() => {
-          setKeypadVisible(false);
-          setSelectedItem(null);
-        }}
+        onClose={handleKeypadClose}
         onConfirm={handleQuantityConfirm}
         title="How many?"
       />

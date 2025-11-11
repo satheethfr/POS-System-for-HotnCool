@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Modal,
   View,
@@ -11,31 +11,65 @@ import Icon from 'react-native-vector-icons/Feather';
 import { useBill } from '../context/BillContext';
 import NumericKeypadModal from './NumericKeypadModal';
 import GradientHeader from './GradientHeader';
+import { useNavigation } from '@react-navigation/native';
 import { colors, typography, spacing, borderRadius, shadows } from '../constants/theme';
 
 const BillSummaryModal = ({ visible, onClose, onConfirmSale }) => {
   const { billItems, removeItem, updateItemQuantity, getTotal, clearBill } = useBill();
   const [editModalVisible, setEditModalVisible] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
+  const [showReview, setShowReview] = useState(false);
+  const navigation = useNavigation();
+  const hideTabBarRef = useRef(false);
 
   // Auto-close modal when all items are removed
   useEffect(() => {
+    if (!visible) {
+      setEditModalVisible(false);
+      setEditingItem(null);
+      setShowReview(false);
+      if (hideTabBarRef.current) {
+        hideTabBarRef.current = false;
+        navigation.setParams({ hideTabBar: false });
+      }
+      return;
+    }
+
     if (visible && billItems.length === 0) {
       clearBill();
       onClose();
+      return;
     }
-  }, [billItems.length, visible, clearBill, onClose]);
+
+    if (!editModalVisible) {
+      setShowReview(true);
+    }
+  }, [billItems.length, visible, clearBill, onClose, editModalVisible, navigation]);
+
+  useEffect(() => {
+    if (hideTabBarRef.current !== editModalVisible) {
+      hideTabBarRef.current = editModalVisible;
+      navigation.setParams({ hideTabBar: editModalVisible });
+    }
+  }, [editModalVisible, navigation]);
 
   const handleQuantityPress = (item) => {
     setEditingItem(item);
+    setShowReview(false);
     setEditModalVisible(true);
+  };
+
+  const closeEditModal = () => {
+    setEditModalVisible(false);
+    setEditingItem(null);
+    setShowReview(true);
   };
 
   const handleQuantityConfirm = (quantity) => {
     if (editingItem) {
       updateItemQuantity(editingItem.id, quantity);
-      setEditingItem(null);
     }
+    closeEditModal();
   };
 
   const handleConfirmSale = () => {
@@ -122,7 +156,7 @@ const BillSummaryModal = ({ visible, onClose, onConfirmSale }) => {
   return (
     <>
       <Modal
-        visible={visible}
+        visible={visible && showReview}
         animationType="slide"
         transparent={false}
         onRequestClose={onClose}
@@ -290,13 +324,10 @@ const BillSummaryModal = ({ visible, onClose, onConfirmSale }) => {
 
       <NumericKeypadModal
         visible={editModalVisible}
-        onClose={() => {
-          setEditModalVisible(false);
-          setEditingItem(null);
-        }}
+        onClose={closeEditModal}
         onConfirm={handleQuantityConfirm}
         title="Edit Quantity"
-        initialValue={editingItem?.quantity || ''}
+        initialValue={editingItem?.quantity?.toString() || ''}
       />
     </>
   );
