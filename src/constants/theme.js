@@ -100,6 +100,11 @@ export const spacing = {
   xl: 32,
   '2xl': 40,
   '3xl': 48,
+  '4xl': 56,
+  '5xl': 64,
+  '6xl': 72,
+  '7xl': 80,
+  '8xl': 88,
 };
 
 // Border Radius - Clean and modern
